@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AP Human Geography — Reading Check Hub</title>
+  <!-- Google Fonts: Plus Jakarta Sans (600, 700, 800) with crisp system sans-serif fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       DIETER RAMS / BRAUN-INSPIRED HIGH-CONTRAST PROJECTOR DESIGN SYSTEM
+       ========================================================================= */
+    :root {
+      --bg-canvas: #F4F4F0;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EAEAE4;
+      --ink-primary: #141414;
+      --ink-secondary: #4A4A46;
+      --ink-muted: #6E6E68;
+      --accent-orange: #EA5B0C;
+      --accent-orange-hover: #C94B06;
+      --accent-green: #15803D;
+      --accent-green-bg: #DCFCE7;
+      --border-strong: #141414;
+      --border-subtle: #D4D4CE;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==================== HEADER & CONTROLS ==================== */
+    .site-header {
+      background-color: var(--bg-surface);
+      border-bottom: 2px solid var(--border-strong);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0 18px;
+      border-bottom: 2px solid var(--bg-muted);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .eyebrow-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent-orange);
+      display: inline-block;
+    }
+
+    .site-title {
+      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .site-subtitle {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      background-color: var(--bg-canvas);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .live-pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--accent-green);
+      display: inline-block;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--ink-primary);
+      color: var(--bg-surface);
+    }
+
+    /* ==================== FILTER & SEARCH BAR ==================== */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .unit-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      flex: 1 1 auto;
+      scrollbar-width: none;
+    }
+
+    .unit-filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .unit-pill {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-subtle);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .unit-pill:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-surface);
+    }
+
+    .unit-pill.active {
+      background-color: var(--accent-orange);
+      border-color: var(--border-strong);
+      color: #FFFFFF;
+    }
+
+    .search-box {
+      position: relative;
+      width: 280px;
+      max-width: 100%;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 34px 9px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    /* ==================== MAIN CONTENT & UNIT SECTIONS ==================== */
+    .main-content {
+      flex: 1;
+      padding: 28px 0 48px;
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .unit-section {
+      margin-bottom: 38px;
+    }
+
+    .unit-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    .unit-section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .unit-badge {
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .unit-heading {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .unit-count-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      background-color: var(--bg-muted);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==================== TOPIC CARDS GRID ==================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .topic-card {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .topic-card.is-live {
+      border-width: 3px;
+      box-shadow: 0 6px 0 var(--ink-primary);
+    }
+
+    .topic-card.is-live:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--accent-orange);
+      border-color: var(--accent-orange);
+    }
+
+    .topic-card.is-soon {
+      background-color: #FAFAF8;
+      border-color: #B8B8B0;
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .topic-code {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-muted);
+      color: var(--ink-primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .topic-card.is-live .topic-code {
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .status-badge.live {
+      background-color: var(--accent-green-bg);
+      color: var(--accent-green);
+      border: 1.5px solid var(--accent-green);
+    }
+
+    .status-badge.soon {
+      background-color: var(--bg-muted);
+      color: var(--ink-secondary);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.28;
+      margin-bottom: 8px;
+    }
+
+    .card-summary {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .card-footer {
+      padding-top: 14px;
+      border-top: 1.5px solid var(--bg-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-meta-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      background-color: var(--accent-orange);
+      color: #FFFFFF;
+      border: 2px solid var(--border-strong);
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .launch-btn:hover {
+      background-color: var(--accent-orange-hover);
+    }
+
+    .soon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-muted);
+      color: var(--ink-muted);
+      border: 1.5px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: not-allowed;
+    }
+
+    /* ==================== EMPTY STATE & FOOTER ==================== */
+    .empty-state {
+      display: none;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 40px 24px;
+      text-align: center;
+      max-width: 480px;
+      margin: 24px auto;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .site-footer {
+      background-color: var(--bg-surface);
+      border-top: 2px solid var(--border-strong);
+      padding: 18px 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .code-pill {
+      background-color: var(--bg-muted);
+      color: var(--ink-primary);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    /* ==================== MODAL ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(20, 20, 20, 0.55);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--bg-canvas);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 640px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      background-color: var(--bg-surface);
+      padding: 16px 22px;
+      border-bottom: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid-3, .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .snippet-pre {
+      background-color: var(--ink-primary);
+      color: #F4F4F0;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    .modal-footer {
+      background-color: var(--bg-surface);
+      padding: 12px 22px;
+      border-top: 2px solid var(--bg-muted);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP HEADER & FILTER BAR ==================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>AMSCO Course Directory · watashiwajei.github.io/aphid_games</span>
+          </div>
+          <h1 class="site-title">AP Human Geography — Reading Check Hub</h1>
+          <p class="site-subtitle">AMSCO Topic Quizzes · Classroom Projector Edition</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="status-counter-pill">
+            <span class="live-pulse-dot"></span>
+            <span id="liveCounterText">1 Live · 44 Topics</span>
+          </div>
+          <button type="button" class="btn-outline" onclick="openHelperModal()">
+            + Add Quiz Link
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-toolbar">
+        <nav id="unitFilterBar" class="unit-filter-bar" aria-label="Filter by Course Unit">
+          <!-- Unit filter buttons injected immediately by script below -->
+        </nav>
+
+        <div class="search-box">
+          <input
+            id="searchInput"
+            class="search-input"
+            type="text"
+            placeholder="Search topic, code, or keyword..."
+            oninput="handleSearch(this.value)"
+          />
+          <button id="clearSearchBtn" type="button" class="search-clear" onclick="clearSearch()" title="Clear search">
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN DIRECTORY CONTENT ==================== -->
+  <main class="main-content">
+    <div class="container">
+      <div class="results-meta">
+        <span id="activeUnitLabel">All Course Units (Units 1–7)</span>
+        <span id="visibleCountLabel">Showing 44 Topics</span>
+      </div>
+
+      <div id="unitsContainer">
+        <!-- Unit sections & topic cards injected immediately by script below -->
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 6px;">No Matching Topics Found</h3>
+        <p style="font-size: 0.9rem; color: var(--ink-secondary); margin-bottom: 16px;">
+          Try clearing your search box or switching back to All Units.
+        </p>
+        <button type="button" class="launch-btn" onclick="resetFilters()">
+          Show All 44 Topics
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>AP Human Geography · Classroom Projector Reading Checks</span>
+      <span>To activate a new quiz, update <span class="code-pill">const QUIZZES</span> inside <span class="code-pill">index.html</span>.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== TEACHER "+ ADD QUIZ LINK" MODAL ==================== -->
+  <div id="helperModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title">+ Add or Activate a Quiz Link</h2>
+        <button type="button" class="btn-outline" style="padding: 4px 10px;" onclick="closeHelperModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.85rem; color: var(--ink-secondary);">
+          Fill in the details for a new HTML quiz you uploaded to GitHub, then copy the generated snippet into <span class="code-pill">const QUIZZES</span> in <span class="code-pill">index.html</span>.
+        </p>
+
+        <div class="form-grid-3">
+          <div>
+            <label class="field-label" for="genUnit">Unit</label>
+            <select id="genUnit" class="field-input" onchange="updateCodeSnippet()">
+              <option value="1">Unit 1</option>
+              <option value="2">Unit 2</option>
+              <option value="3">Unit 3</option>
+              <option value="4" selected>Unit 4</option>
+              <option value="5">Unit 5</option>
+              <option value="6">Unit 6</option>
+              <option value="7">Unit 7</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="genCode">Topic Code</label>
+            <input id="genCode" class="field-input" type="text" value="4.3" oninput="updateCodeSnippet()" />
+          </div>
+          <div>
+            <label class="field-label" for="genMeta">Questions / Pages</label>
+            <input id="genMeta" class="field-input" type="text" value="12 Questions · AMSCO pp. 206–211" oninput="updateCodeSnippet()" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label" for="genTitle">Topic Title</label>
+            <input id="genTitle" class="field-input" type="text" value="Political Power and Territoriality" oninput="updateCodeSnippet()" />
+          </div>
+          <div>
+            <label class="field-label" for="genFile">GitHub HTML Filename</label>
+            <input id="genFile" class="field-input" type="text" value="aphg_4_3_reading_check_quiz_game.html" oninput="updateCodeSnippet()" />
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+            <span class="field-label" style="margin-bottom: 0;">Copy-Paste JS Entry:</span>
+            <button type="button" id="copySnippetBtn" class="btn-outline" style="padding: 4px 12px; font-size: 0.78rem;" onclick="copySnippet()">
+              Copy Code
+            </button>
+          </div>
+          <pre id="generatedSnippet" class="snippet-pre"></pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" onclick="closeHelperModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SYNCHRONOUS QUIZ REGISTRY & RENDERER ==================== -->
+  <script>
+    /* =========================================================================
+       COURSE UNITS METADATA
+       ========================================================================= */
+    const UNITS = [
+      { id: 1, shortLabel: "Unit 1: Thinking Geographically", title: "Thinking Geographically" },
+      { id: 2, shortLabel: "Unit 2: Population & Migration", title: "Population and Migration Patterns and Processes" },
+      { id: 3, shortLabel: "Unit 3: Cultural Patterns", title: "Cultural Patterns and Processes" },
+      { id: 4, shortLabel: "Unit 4: Political Patterns (10)", title: "Political Patterns and Processes" },
+      { id: 5, shortLabel: "Unit 5: Agriculture & Rural Land-Use (12)", title: "Agriculture and Rural Land-Use Patterns and Processes" },
+      { id: 6, shortLabel: "Unit 6: Cities & Urban Land-Use (11)", title: "Cities and Urban Land-Use Patterns and Processes" },
+      { id: 7, shortLabel: "Unit 7: Industrial & Economic Development (8)", title: "Industrial and Economic Development Patterns and Processes" }
+    ];
+
+    /* =========================================================================
+       TEACHER QUIZ REGISTRY (44 TOTAL ITEMS ACROSS UNITS 1–7)
+       - Flip status from "soon" to "live" and add the exact HTML filename to activate.
+       ========================================================================= */
+    const QUIZZES = [
+      // UNITS 1–3: UNIT OVERVIEW CARDS (1 card per unit)
+      {
+        unit: 1,
+        code: "1.1–1.7",
+        title: "Thinking Geographically",
+        meta: "Unit 1 Overview",
+        file: "",
+        status: "soon",
+        summary: "Spatial concepts, map projections, geographic data, scale of analysis, and regionalization."
+      },
+      {
+        unit: 2,
+        code: "2.1–2.12",
+        title: "Population and Migration Patterns and Processes",
+        meta: "Unit 2 Overview",
+        file: "",
+        status: "soon",
+        summary: "Population distribution, Demographic Transition Model, population pyramids, and migration theories."
+      },
+      {
+        unit: 3,
+        code: "3.1–3.8",
+        title: "Cultural Patterns and Processes",
+        meta: "Unit 3 Overview",
+        file: "",
+        status: "soon",
+        summary: "Cultural landscapes, types of diffusion, language families, and universalizing vs. ethnic religions."
+      },
+
+      // UNIT 4: POLITICAL PATTERNS AND PROCESSES (10 topics: 4.1–4.10)
+      {
+        unit: 4,
+        code: "4.1",
+        title: "Introduction to Political Geography",
+        meta: "AMSCO pp. 191–197",
+        file: "",
+        status: "soon",
+        summary: "States, nations, nation-states, stateless nations, multistate nations, and autonomous regions."
+      },
+      {
+        unit: 4,
+        code: "4.2",
+        title: "Political Processes",
+        meta: "12 Questions · AMSCO pp. 198–205",
+        file: "aphg_4_2_reading_check_quiz_game.html",
+        status: "live",
+        summary: "Sovereignty, Italian unification, colonialism, Berlin Conference, Cold War, and devolution."
+      },
+      {
+        unit: 4,
+        code: "4.3",
+        title: "Political Power and Territoriality",
+        meta: "AMSCO pp. 206–211",
+        file: "",
+        status: "soon",
+        summary: "Neocolonialism, shatterbelts, choke points, and expressions of territorial control."
+      },
+      {
+        unit: 4,
+        code: "4.4",
+        title: "Defining Political Boundaries",
+        meta: "AMSCO pp. 212–216",
+        file: "",
+        status: "soon",
+        summary: "Relic, superimposed, subsequent, antecedent, geometric, and consequent borders."
+      },
+      {
+        unit: 4,
+        code: "4.5",
+        title: "The Function of Political Boundaries",
+        meta: "AMSCO pp. 217–223",
+        file: "",
+        status: "soon",
+        summary: "Boundary delimitation, demarcation, DMZs, and the UN Convention on the Law of the Sea (UNCLOS)."
+      },
+      {
+        unit: 4,
+        code: "4.6",
+        title: "Internal Boundaries",
+        meta: "AMSCO pp. 224–228",
+        file: "",
+        status: "soon",
+        summary: "Voting districts, redistricting, census reapportionment, and gerrymandering."
+      },
+      {
+        unit: 4,
+        code: "4.7",
+        title: "Forms of Governance",
+        meta: "AMSCO pp. 229–233",
+        file: "",
+        status: "soon",
+        summary: "Unitary states versus federal states and how political power is spatially distributed."
+      },
+      {
+        unit: 4,
+        code: "4.8",
+        title: "Defining Devolutionary Factors",
+        meta: "AMSCO pp. 234–240",
+        file: "",
+        status: "soon",
+        summary: "Physical geography, ethnic separatism, economic disparities, and irredentism."
+      },
+      {
+        unit: 4,
+        code: "4.9",
+        title: "Challenges to Sovereignty",
+        meta: "AMSCO pp. 241–247",
+        file: "",
+        status: "soon",
+        summary: "Supranational organizations (UN, EU, NATO, ASEAN) and modern democratization."
+      },
+      {
+        unit: 4,
+        code: "4.10",
+        title: "Consequences of Centrifugal and Centripetal Forces",
+        meta: "AMSCO pp. 248–252",
+        file: "",
+        status: "soon",
+        summary: "Failed states, uneven development, and ethnonationalism."
+      },
+
+      // UNIT 5: AGRICULTURE AND RURAL LAND-USE PATTERNS AND PROCESSES (12 topics: 5.1–5.12)
+      {
+        unit: 5,
+        code: "5.1",
+        title: "Introduction to Agriculture",
+        meta: "Unit 5 · Topic 5.1",
+        file: "",
+        status: "soon",
+        summary: "Physical geography influences on intensive versus extensive agricultural practices."
+      },
+      {
+        unit: 5,
+        code: "5.2",
+        title: "Settlement Patterns and Survey Methods",
+        meta: "Unit 5 · Topic 5.2",
+        file: "",
+        status: "soon",
+        summary: "Clustered, dispersed, and linear rural settlements alongside metes and bounds, township and range, and long-lot surveys."
+      },
+      {
+        unit: 5,
+        code: "5.3",
+        title: "Agricultural Origins and Diffusions",
+        meta: "Unit 5 · Topic 5.3",
+        file: "",
+        status: "soon",
+        summary: "Major hearths of plant and animal domestication, the Fertile Crescent, and the Columbian Exchange."
+      },
+      {
+        unit: 5,
+        code: "5.4",
+        title: "The Second Agricultural Revolution",
+        meta: "Unit 5 · Topic 5.4",
+        file: "",
+        status: "soon",
+        summary: "Mechanization, the enclosure movement, crop rotation, and population growth tied to the Industrial Revolution."
+      },
+      {
+        unit: 5,
+        code: "5.5",
+        title: "The Green Revolution",
+        meta: "Unit 5 · Topic 5.5",
+        file: "",
+        status: "soon",
+        summary: "High-yield hybrid seeds, synthetic fertilizers, irrigation expansion, and mixed socioeconomic impacts."
+      },
+      {
+        unit: 5,
+        code: "5.6",
+        title: "Agricultural Production Regions",
+        meta: "Unit 5 · Topic 5.6",
+        file: "",
+        status: "soon",
+        summary: "Subsistence versus commercial agriculture, bid-rent theory, and capital- versus labor-intensive farming."
+      },
+      {
+        unit: 5,
+        code: "5.7",
+        title: "Spatial Organization of Agriculture",
+        meta: "Unit 5 · Topic 5.7",
+        file: "",
+        status: "soon",
+        summary: "Agribusiness, commodity chains, economies of scale, and the decline of small family farms."
+      },
+      {
+        unit: 5,
+        code: "5.8",
+        title: "Von Thunen Model",
+        meta: "Unit 5 · Topic 5.8",
+        file: "",
+        status: "soon",
+        summary: "Concentric rings of agricultural land use based on transportation costs, perishability, and land rent."
+      },
+      {
+        unit: 5,
+        code: "5.9",
+        title: "The Global System of Agriculture",
+        meta: "Unit 5 · Topic 5.9",
+        file: "",
+        status: "soon",
+        summary: "Global supply chains, export-oriented cash crops, and interdependence between core and periphery."
+      },
+      {
+        unit: 5,
+        code: "5.10",
+        title: "Consequences of Agricultural Practices",
+        meta: "Unit 5 · Topic 5.10",
+        file: "",
+        status: "soon",
+        summary: "Environmental impacts including deforestation, desertification, soil salinization, and aquifer depletion."
+      },
+      {
+        unit: 5,
+        code: "5.11",
+        title: "Challenges of Contemporary Agriculture",
+        meta: "Unit 5 · Topic 5.11",
+        file: "",
+        status: "soon",
+        summary: "GMOs, organic farming, urban agriculture, fair trade, food deserts, and global food insecurity."
+      },
+      {
+        unit: 5,
+        code: "5.12",
+        title: "Women in Agriculture",
+        meta: "Unit 5 · Topic 5.12",
+        file: "",
+        status: "soon",
+        summary: "Gendered roles in food production, land ownership barriers, and rural economic development."
+      },
+
+      // UNIT 6: CITIES AND URBAN LAND-USE PATTERNS AND PROCESSES (11 topics: 6.1–6.11)
+      {
+        unit: 6,
+        code: "6.1",
+        title: "The Origin and Influences of Urbanization",
+        meta: "Unit 6 · Topic 6.1",
+        file: "",
+        status: "soon",
+        summary: "Site and situation factors, early urban hearths, and industrialization-driven urbanization."
+      },
+      {
+        unit: 6,
+        code: "6.2",
+        title: "Cities Across the World",
+        meta: "Unit 6 · Topic 6.2",
+        file: "",
+        status: "soon",
+        summary: "Megacities, metacities, suburbanization, edge cities, exurbs, and boomburbs."
+      },
+      {
+        unit: 6,
+        code: "6.3",
+        title: "Cities and Globalization",
+        meta: "Unit 6 · Topic 6.3",
+        file: "",
+        status: "soon",
+        summary: "World cities (global cities) as command-and-control nodes in international finance and media."
+      },
+      {
+        unit: 6,
+        code: "6.4",
+        title: "The Size and Distribution of Cities",
+        meta: "Unit 6 · Topic 6.4",
+        file: "",
+        status: "soon",
+        summary: "Rank-size rule, primate cities, Christaller Central Place Theory, threshold, and range."
+      },
+      {
+        unit: 6,
+        code: "6.5",
+        title: "The Internal Structure of Cities",
+        meta: "Unit 6 · Topic 6.5",
+        file: "",
+        status: "soon",
+        summary: "Concentric zone, sector, multiple nuclei, galactic city, and Latin American/African/Southeast Asian models."
+      },
+      {
+        unit: 6,
+        code: "6.6",
+        title: "Density and Land Use",
+        meta: "Unit 6 · Topic 6.6",
+        file: "",
+        status: "soon",
+        summary: "Residential housing density gradients, zoning laws, and bid-rent land-use competition."
+      },
+      {
+        unit: 6,
+        code: "6.7",
+        title: "Infrastructure",
+        meta: "Unit 6 · Topic 6.7",
+        file: "",
+        status: "soon",
+        summary: "Transportation networks, public transit, utilities, and spatial inequalities in urban services."
+      },
+      {
+        unit: 6,
+        code: "6.8",
+        title: "Urban Sustainability",
+        meta: "Unit 6 · Topic 6.8",
+        file: "",
+        status: "soon",
+        summary: "Smart growth, New Urbanism, greenbelts, mixed-use development, and transit-oriented design."
+      },
+      {
+        unit: 6,
+        code: "6.9",
+        title: "Urban Data",
+        meta: "Unit 6 · Topic 6.9",
+        file: "",
+        status: "soon",
+        summary: "Quantitative census data versus qualitative field observations in understanding urban neighborhoods."
+      },
+      {
+        unit: 6,
+        code: "6.10",
+        title: "Challenges of Urban Changes",
+        meta: "Unit 6 · Topic 6.10",
+        file: "",
+        status: "soon",
+        summary: "Redlining, blockbusting, gentrification, squatter settlements, and disamenity zones."
+      },
+      {
+        unit: 6,
+        code: "6.11",
+        title: "Challenges of Urban Sustainability",
+        meta: "Unit 6 · Topic 6.11",
+        file: "",
+        status: "soon",
+        summary: "Urban sprawl, urban heat islands, brownfields, sanitation, and ecological footprints."
+      },
+
+      // UNIT 7: INDUSTRIAL AND ECONOMIC DEVELOPMENT PATTERNS AND PROCESSES (8 topics: 7.1–7.8)
+      {
+        unit: 7,
+        code: "7.1",
+        title: "The Industrial Revolution",
+        meta: "Unit 7 · Topic 7.1",
+        file: "",
+        status: "soon",
+        summary: "Diffusion of industrialization from Great Britain, fossil fuel energy, and colonial resource links."
+      },
+      {
+        unit: 7,
+        code: "7.2",
+        title: "Economic Sectors and Patterns",
+        meta: "Unit 7 · Topic 7.2",
+        file: "",
+        status: "soon",
+        summary: "Primary, secondary, tertiary, quaternary, and quinary sectors alongside Weber least-cost theory."
+      },
+      {
+        unit: 7,
+        code: "7.3",
+        title: "Measures of Development",
+        meta: "Unit 7 · Topic 7.3",
+        file: "",
+        status: "soon",
+        summary: "GDP, GNI per capita, formal versus informal economies, literacy rates, and the Human Development Index (HDI)."
+      },
+      {
+        unit: 7,
+        code: "7.4",
+        title: "Women and Economic Development",
+        meta: "Unit 7 · Topic 7.4",
+        file: "",
+        status: "soon",
+        summary: "Gender Inequality Index (GII), wage gaps, workforce participation, and microloans."
+      },
+      {
+        unit: 7,
+        code: "7.5",
+        title: "Theories of Development",
+        meta: "Unit 7 · Topic 7.5",
+        file: "",
+        status: "soon",
+        summary: "Rostow Stages of Economic Growth, Wallerstein World Systems Theory, and dependency theory."
+      },
+      {
+        unit: 7,
+        code: "7.6",
+        title: "Trade and the World Economy",
+        meta: "Unit 7 · Topic 7.6",
+        file: "",
+        status: "soon",
+        summary: "Comparative advantage, complementarity, neoliberal policies, WTO, and regional trade blocs."
+      },
+      {
+        unit: 7,
+        code: "7.7",
+        title: "Changes as a Result of the World Economy",
+        meta: "Unit 7 · Topic 7.7",
+        file: "",
+        status: "soon",
+        summary: "Outsourcing, deindustrialization, Special Economic Zones (SEZs), maquiladoras, and post-Fordist production."
+      },
+      {
+        unit: 7,
+        code: "7.8",
+        title: "Sustainable Development",
+        meta: "Unit 7 · Topic 7.8",
+        file: "",
+        status: "soon",
+        summary: "Ecotourism, resource depletion, climate change impacts, and UN Sustainable Development Goals (SDGs)."
+      }
+    ];
+
+    /* =========================================================================
+       STATE & RENDER FUNCTIONS
+       ========================================================================= */
+    let activeUnitFilter = "all";
+    let searchQuery = "";
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateHeaderStats(visibleTotal) {
+      const liveCount = QUIZZES.filter(q => q.status === "live").length;
+      const totalCount = QUIZZES.length;
+      const counterEl = document.getElementById("liveCounterText");
+      if (counterEl) {
+        counterEl.textContent = `${liveCount} Live · ${totalCount} Topics`;
+      }
+
+      const activeUnitEl = document.getElementById("activeUnitLabel");
+      if (activeUnitEl) {
+        if (activeUnitFilter === "all") {
+          activeUnitEl.textContent = "All Course Units (Units 1–7)";
+        } else {
+          const foundUnit = UNITS.find(u => u.id === Number(activeUnitFilter));
+          activeUnitEl.textContent = foundUnit ? `Unit ${foundUnit.id}: ${foundUnit.title}` : "Filtered Topics";
+        }
+      }
+
+      const visibleCountEl = document.getElementById("visibleCountLabel");
+      if (visibleCountEl) {
+        visibleCountEl.textContent = `Showing ${visibleTotal} ${visibleTotal === 1 ? "Topic" : "Topics"}`;
+      }
+    }
+
+    function renderFilterBar() {
+      const bar = document.getElementById("unitFilterBar");
+      if (!bar) return;
+
+      const allPillActive = activeUnitFilter === "all" ? "active" : "";
+      let html = `<button type="button" class="unit-pill ${allPillActive}" onclick="setUnitFilter('all')">All Units (${QUIZZES.length})</button>`;
+
+      UNITS.forEach(u => {
+        const isActive = String(activeUnitFilter) === String(u.id) ? "active" : "";
+        html += `<button type="button" class="unit-pill ${isActive}" onclick="setUnitFilter(${u.id})">${escapeHTML(u.shortLabel)}</button>`;
+      });
+
+      bar.innerHTML = html;
+    }
+
+    function renderCards() {
+      const container = document.getElementById("unitsContainer");
+      const emptyState = document.getElementById("emptyState");
+      if (!container) return;
+
+      const qLower = searchQuery.trim().toLowerCase();
+
+      const filtered = QUIZZES.filter(item => {
+        const matchesUnit = activeUnitFilter === "all" || item.unit === Number(activeUnitFilter);
+        if (!matchesUnit) return false;
+        if (!qLower) return true;
+
+        return (
+          item.code.toLowerCase().includes(qLower) ||
+          item.title.toLowerCase().includes(qLower) ||
+          item.summary.toLowerCase().includes(qLower) ||
+          item.meta.toLowerCase().includes(qLower)
+        );
+      });
+
+      updateHeaderStats(filtered.length);
+
+      if (filtered.length === 0) {
+        container.innerHTML = "";
+        if (emptyState) emptyState.classList.add("visible");
+        return;
+      }
+
+      if (emptyState) emptyState.classList.remove("visible");
+
+      let outputHTML = "";
+
+      UNITS.forEach(unitObj => {
+        const unitItems = filtered.filter(item => item.unit === unitObj.id);
+        if (unitItems.length === 0) return;
+
+        const countText = unitItems.length === 1 ? "1 Overview Card" : `${unitItems.length} Topics`;
+
+        outputHTML += `
+          <section class="unit-section">
+            <div class="unit-section-header">
+              <div class="unit-section-title-group">
+                <span class="unit-badge">Unit ${unitObj.id}</span>
+                <h2 class="unit-heading">${escapeHTML(unitObj.title)}</h2>
+              </div>
+              <span class="unit-count-tag">${countText}</span>
+            </div>
+            <div class="cards-grid">
+              ${unitItems.map(item => buildCardHTML(item)).join("")}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = outputHTML;
+    }
+
+    function buildCardHTML(item) {
+      const isLive = item.status === "live" && item.file;
+      const cardClass = isLive ? "topic-card is-live" : "topic-card is-soon";
+
+      const badgeHTML = isLive
+        ? `<span class="status-badge live"><span class="live-pulse-dot"></span>LIVE</span>`
+        : `<span class="status-badge soon">Coming Soon</span>`;
+
+      const actionHTML = isLive
+        ? `<a href="${escapeHTML(item.file)}" class="launch-btn">Launch Quiz →</a>`
+        : `<span class="soon-btn">Coming Soon</span>`;
+
+      return `
+        <article class="${cardClass}">
+          <div>
+            <div class="card-top-row">
+              <span class="topic-code">${escapeHTML(item.code)}</span>
+              ${badgeHTML}
+            </div>
+            <h3 class="card-title">${escapeHTML(item.title)}</h3>
+            <p class="card-summary">${escapeHTML(item.summary)}</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-meta-text">${escapeHTML(item.meta)}</span>
+            ${actionHTML}
+          </div>
+        </article>
+      `;
+    }
+
+    function setUnitFilter(unitId) {
+      activeUnitFilter = unitId;
+      renderFilterBar();
+      renderCards();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val || "";
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (clearBtn) {
+        clearBtn.classList.toggle("visible", searchQuery.length > 0);
+      }
+      renderCards();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("searchInput");
+      if (input) input.value = "";
+      handleSearch("");
+    }
+
+    function resetFilters() {
+      activeUnitFilter = "all";
+      clearSearch();
+      renderFilterBar();
+      renderCards();
+    }
+
+    /* =========================================================================
+       TEACHER "+ ADD QUIZ LINK" MODAL HELPERS
+       ========================================================================= */
+    function openHelperModal() {
+      updateCodeSnippet();
+      const modal = document.getElementById("helperModal");
+      if (modal) modal.classList.add("open");
+    }
+
+    function closeHelperModal() {
+      const modal = document.getElementById("helperModal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target && e.target.id === "helperModal") {
+        closeHelperModal();
+      }
+    }
+
+    function updateCodeSnippet() {
+      const unit = document.getElementById("genUnit").value;
+      const code = document.getElementById("genCode").value.trim() || "4.3";
+      const meta = document.getElementById("genMeta").value.trim() || "12 Questions";
+      const title = document.getElementById("genTitle").value.trim() || "Topic Title";
+      const file = document.getElementById("genFile").value.trim() || "quiz.html";
+
+      const snippet = `{
+  unit: ${unit},
+  code: "${code.replace(/"/g, '\\"')}",
+  title: "${title.replace(/"/g, '\\"')}",
+  meta: "${meta.replace(/"/g, '\\"')}",
+  file: "${file.replace(/"/g, '\\"')}",
+  status: "live",
+  summary: "Key concepts and reading check questions for Topic ${code.replace(/"/g, '\\"')}."
+},`;
+
+      const pre = document.getElementById("generatedSnippet");
+      if (pre) pre.textContent = snippet;
+    }
+
+    function copySnippet() {
+      const pre = document.getElementById("generatedSnippet");
+      const btn = document.getElementById("copySnippetBtn");
+      if (!pre) return;
+
+      const textArea = document.createElement("textarea");
+      textArea.value = pre.textContent;
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand("copy");
+        if (btn) {
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy Code"; }, 1800);
+        }
+      } catch (err) {
+        // Fallback silent catch
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // Keyboard Escape closes modal
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeHelperModal();
+      }
+    });
+
+    /* =========================================================================
+       IMMEDIATE SYNCHRONOUS INITIALIZATION (RUNS IMMEDIATELY ON PARSE)
+       ========================================================================= */
+    try {
+      renderFilterBar();
+      renderCards();
+    } catch (err) {
+      console.error("Error initializing Reading Check Hub:", err);
+    }
+  </script>
+</body>
+</html>
