@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AP Human Geography Topic 4.3: Political Power &amp; Territoriality — Reading Check</title>
+  <!-- Google Fonts: Plus Jakarta Sans (600, 700, 800) with crisp system sans-serif fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       DIETER RAMS / BRAUN-INSPIRED HIGH-CONTRAST PROJECTOR DESIGN SYSTEM
+       ========================================================================= */
+    :root {
+      --bg-canvas: #F4F4F0;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EAEAE4;
+      --ink-primary: #141414;
+      --ink-secondary: #4A4A46;
+      --ink-muted: #6E6E68;
+      --accent-orange: #EA5B0C;
+      --accent-orange-hover: #C94B06;
+      --accent-green: #15803D;
+      --accent-green-bg: #DCFCE7;
+      --accent-rose: #B91C1C;
+      --accent-rose-bg: #FEE2E2;
+      --accent-blue: #1D4ED8;
+      --accent-blue-bg: #DBEAFE;
+      --border-strong: #141414;
+      --border-subtle: #D4D4CE;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==================== TOP PROJECTOR CONTROL BAR ==================== */
+    .top-bar {
+      background-color: var(--bg-surface);
+      border-bottom: 2px solid var(--border-strong);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 12px 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .course-badge {
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .round-pill {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 2px solid var(--border-strong);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ==================== 3-TEAM SCOREBOARD ==================== */
+    .scoreboard-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scoreboard-wrap.hidden {
+      display: none;
+    }
+
+    .team-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-canvas);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 5px 10px;
+      transition: all 0.15s ease;
+    }
+
+    .team-card.active-turn {
+      background-color: #FFF7ED;
+      border-color: var(--accent-orange);
+      box-shadow: 0 3px 0 var(--accent-orange);
+    }
+
+    .turn-dot-btn {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .team-card.active-turn .turn-dot-btn {
+      background-color: var(--accent-orange);
+      border-color: var(--accent-orange);
+    }
+
+    .team-name-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    .team-name-btn:hover {
+      background-color: var(--bg-muted);
+    }
+
+    .team-score-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .score-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .score-btn {
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .score-btn.plus {
+      background-color: var(--accent-green-bg);
+      color: var(--accent-green);
+    }
+
+    .score-btn.plus:hover {
+      background-color: #BBF7D0;
+    }
+
+    .score-btn.minus {
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+    }
+
+    .score-btn.minus:hover {
+      background-color: var(--bg-muted);
+    }
+
+    /* ==================== UTILITY CONTROLS ==================== */
+    .utility-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .util-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .util-btn:hover {
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .util-btn.timer-on {
+      background-color: var(--accent-blue-bg);
+      color: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    .util-btn.timer-on:hover {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .q-counter-pill {
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .q-counter-pill.hidden {
+      display: none;
+    }
+
+    /* ==================== MAIN 16:9 VIEWPORT STAGE ==================== */
+    .main-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 0 36px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== 1. START SCREEN ==================== */
+    .start-card {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 0 var(--ink-primary);
+      padding: 40px 36px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .start-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-canvas);
+      border: 2px solid var(--border-strong);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    .orange-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--accent-orange);
+    }
+
+    .start-title {
+      font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    .start-desc {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+
+    .rounds-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .rounds-preview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .round-preview-box {
+      background-color: var(--bg-canvas);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .round-preview-tag {
+      display: inline-block;
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .round-preview-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .round-preview-desc {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .setup-options-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    @media (max-width: 640px) {
+      .setup-options-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .toggle-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .toggle-card:hover {
+      background-color: var(--bg-canvas);
+    }
+
+    .toggle-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent-orange);
+      cursor: pointer;
+    }
+
+    .start-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-primary-launch {
+      padding: 16px 30px;
+      border-radius: var(--radius-md);
+      background-color: var(--accent-orange);
+      color: #FFFFFF;
+      border: 2px solid var(--border-strong);
+      box-shadow: 0 5px 0 var(--ink-primary);
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .btn-primary-launch:hover {
+      background-color: var(--accent-orange-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary-launch {
+      padding: 16px 22px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 2px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-secondary-launch:hover {
+      background-color: var(--bg-muted);
+    }
+
+    .shortcut-strip {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 2px solid var(--bg-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: var(--bg-canvas);
+      border: 1.5px solid var(--border-strong);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    /* ==================== 2. ACTIVE QUESTION STAGE ==================== */
+    .quiz-stage {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .stage-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stage-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .round-tag {
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+    }
+
+    .round-tag.double-points {
+      background-color: var(--accent-orange);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .topic-tag {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 2px solid var(--border-strong);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Visual Countdown Timer Bar */
+    .timer-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 6px 12px;
+      min-width: 220px;
+    }
+
+    .timer-track {
+      flex: 1;
+      height: 10px;
+      background-color: var(--bg-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background-color: var(--accent-blue);
+      transition: width 0.25s linear, background-color 0.2s ease;
+    }
+
+    .timer-seconds-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      min-width: 32px;
+      text-align: right;
+    }
+
+    /* Question Prompt Card */
+    .question-box {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 6px 0 var(--ink-primary);
+      padding: 28px 32px;
+      margin-bottom: 18px;
+    }
+
+    .question-prompt {
+      font-size: clamp(1.35rem, 2.35vw, 1.95rem);
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+
+    /* 2x2 Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      padding: 18px 20px;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+
+    .option-btn:hover:not(.locked) {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 var(--ink-primary);
+      background-color: #FAFAF8;
+    }
+
+    .option-btn.selected-guess {
+      background-color: #FFF7ED;
+      border-color: var(--accent-orange);
+      border-width: 3px;
+      box-shadow: 0 5px 0 var(--accent-orange);
+    }
+
+    .option-btn.revealed-correct {
+      background-color: var(--accent-green-bg);
+      border-color: var(--accent-green);
+      border-width: 3px;
+      box-shadow: 0 5px 0 var(--accent-green);
+    }
+
+    .option-btn.revealed-wrong-guess {
+      background-color: var(--accent-rose-bg);
+      border-color: var(--accent-rose);
+      opacity: 0.85;
+    }
+
+    .option-btn.revealed-dimmed {
+      background-color: var(--bg-canvas);
+      border-color: var(--border-subtle);
+      opacity: 0.55;
+    }
+
+    .option-letter {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-canvas);
+      border: 2px solid var(--border-strong);
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected-guess .option-letter {
+      background-color: var(--accent-orange);
+      color: #FFFFFF;
+    }
+
+    .option-btn.revealed-correct .option-letter {
+      background-color: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #FFFFFF;
+    }
+
+    .option-btn.revealed-wrong-guess .option-letter {
+      background-color: var(--accent-rose);
+      border-color: var(--accent-rose);
+      color: #FFFFFF;
+    }
+
+    .option-label-text {
+      font-size: clamp(1rem, 1.45vw, 1.22rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.32;
+      flex: 1;
+    }
+
+    .option-status-pill {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pill-guess {
+      background-color: var(--accent-orange);
+      color: #FFFFFF;
+    }
+
+    .pill-correct {
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+    }
+
+    .pill-missed {
+      background-color: var(--accent-rose);
+      color: #FFFFFF;
+    }
+
+    /* AMSCO Reading Evidence Card */
+    .evidence-card {
+      background-color: var(--accent-green-bg);
+      border: 2px solid var(--accent-green);
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      margin-bottom: 18px;
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .evidence-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .evidence-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #052E16;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .evidence-citation {
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .evidence-body {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #052E16;
+      line-height: 1.45;
+    }
+
+    /* Bottom Navigation Controls */
+    .stage-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-nav {
+      padding: 13px 22px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background-color: var(--bg-muted);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-reveal {
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-strong);
+      background-color: var(--accent-orange);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--ink-primary);
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-reveal:hover {
+      background-color: var(--accent-orange-hover);
+    }
+
+    .btn-next {
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-strong);
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--accent-orange);
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-next:hover {
+      background-color: #292926;
+    }
+
+    /* ==================== 3. END SUMMARY / PODIUM SCREEN ==================== */
+    .end-card {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 0 var(--ink-primary);
+      padding: 36px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    @media (max-width: 768px) {
+      .podium-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .podium-box {
+      background-color: var(--bg-canvas);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .podium-box.winner {
+      background-color: #FFF7ED;
+      border-color: var(--accent-orange);
+      border-width: 3px;
+      box-shadow: 0 5px 0 var(--accent-orange);
+    }
+
+    .podium-rank {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .podium-box.winner .podium-rank {
+      background-color: var(--accent-orange);
+    }
+
+    .podium-team-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .podium-points {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .debrief-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 24px;
+    }
+
+    .debrief-item {
+      background-color: var(--bg-canvas);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    /* ==================== TEACHER QUICK ANSWER KEY MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(20, 20, 20, 0.6);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background-color: var(--bg-canvas);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 860px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-header {
+      background-color: var(--bg-surface);
+      padding: 16px 22px;
+      border-bottom: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .key-item {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .key-answer-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background-color: var(--accent-green-bg);
+      border: 1.5px solid var(--accent-green);
+      color: #052E16;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .modal-footer {
+      background-color: var(--bg-surface);
+      padding: 12px 22px;
+      border-top: 2px solid var(--border-strong);
+      display: flex;
+      justify-content: flex-end;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP PROJECTOR CONTROL BAR ==================== -->
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <!-- Left: Course Badge & Round Pill -->
+      <div class="brand-group" onclick="returnToStart()" title="Return to Title Screen">
+        <span class="course-badge">APHG 4.3 · POLITICAL POWER &amp; TERRITORIALITY</span>
+        <span id="topRoundPill" class="round-pill">3-Round Briefing</span>
+      </div>
+
+      <!-- Center: 3-Team Scoreboard with Active-Turn Toggle & Editable Names -->
+      <div id="scoreboardWrap" class="scoreboard-wrap">
+        <!-- Team 1 -->
+        <div id="teamCard0" class="team-card active-turn">
+          <button type="button" class="turn-dot-btn" onclick="setActiveTeam(0)" title="Set Active Turn: Team 1"></button>
+          <button type="button" id="teamName0" class="team-name-btn" onclick="renameTeam(0)" title="Click to rename team">Team 1</button>
+          <span id="teamScore0" class="team-score-val">0</span>
+          <div class="score-btn-group">
+            <button type="button" class="score-btn plus" onclick="adjustScore(0, 1)" title="Add 1 point">+1</button>
+            <button type="button" class="score-btn minus" onclick="adjustScore(0, -1)" title="Subtract 1 point">-1</button>
+          </div>
+        </div>
+
+        <!-- Team 2 -->
+        <div id="teamCard1" class="team-card">
+          <button type="button" class="turn-dot-btn" onclick="setActiveTeam(1)" title="Set Active Turn: Team 2"></button>
+          <button type="button" id="teamName1" class="team-name-btn" onclick="renameTeam(1)" title="Click to rename team">Team 2</button>
+          <span id="teamScore1" class="team-score-val">0</span>
+          <div class="score-btn-group">
+            <button type="button" class="score-btn plus" onclick="adjustScore(1, 1)" title="Add 1 point">+1</button>
+            <button type="button" class="score-btn minus" onclick="adjustScore(1, -1)" title="Subtract 1 point">-1</button>
+          </div>
+        </div>
+
+        <!-- Team 3 -->
+        <div id="teamCard2" class="team-card">
+          <button type="button" class="turn-dot-btn" onclick="setActiveTeam(2)" title="Set Active Turn: Team 3"></button>
+          <button type="button" id="teamName2" class="team-name-btn" onclick="renameTeam(2)" title="Click to rename team">Team 3</button>
+          <span id="teamScore2" class="team-score-val">0</span>
+          <div class="score-btn-group">
+            <button type="button" class="score-btn plus" onclick="adjustScore(2, 1)" title="Add 1 point">+1</button>
+            <button type="button" class="score-btn minus" onclick="adjustScore(2, -1)" title="Subtract 1 point">-1</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Timer Toggle, Question Counter & Teacher Key -->
+      <div class="utility-group">
+        <button type="button" id="timerToggleBtn" class="util-btn" onclick="toggleTimer()" title="Toggle 25s Countdown Timer (Key: T)">
+          <span id="timerBtnLabel">Timer: Off</span>
+        </button>
+
+        <div id="qCounterPill" class="q-counter-pill hidden">
+          Q <span id="qCurrentNum">1</span> / 14
+        </div>
+
+        <button type="button" class="util-btn" onclick="openAnswerKeyModal()" title="Open Teacher Answer Key (Key: K)">
+          Answer Key (K)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN 16:9 STAGE ==================== -->
+  <main class="main-stage">
+    <div class="container">
+
+      <!-- 1. TITLE / LOBBY SCREEN -->
+      <section id="startScreen" class="start-card">
+        <div class="start-kicker">
+          <span class="orange-dot"></span>
+          <span>AMSCO Human Geography · Pages 206–216</span>
+        </div>
+
+        <h1 class="start-title">Topic 4.3: Political Power &amp; Territoriality</h1>
+        <p class="start-desc">
+          A 3-round classroom projector reading check built strictly from the AMSCO chapter text, maps, oil transit data charts, and Chapter 8 Review items.
+        </p>
+
+        <!-- 3-Round Overview -->
+        <div class="rounds-preview-grid">
+          <div class="round-preview-box">
+            <span class="round-preview-tag">Round 1 · Q1–Q5</span>
+            <div class="round-preview-title">Text &amp; Concepts</div>
+            <div class="round-preview-desc">Territoriality, Sunni-Shia 632 split, Spratly Islands, neocolonialism, and U.S. technology/migration forces.</div>
+          </div>
+          <div class="round-preview-box">
+            <span class="round-preview-tag">Round 2 · Q6–Q10</span>
+            <div class="round-preview-title">Maps, Charts &amp; Choke Points</div>
+            <div class="round-preview-desc">Shia regional percentages, Bab el-Mandeb, Strait of Hormuz, 2016 oil barrel transit rankings, and Crimea.</div>
+          </div>
+          <div class="round-preview-box">
+            <span class="round-preview-tag">Round 3 · Q11–Q14</span>
+            <div class="round-preview-title">Chapter Review &amp; Tiebreaker</div>
+            <div class="round-preview-desc">Slovakia map vs. table data, Myanmar ethnic traits, plus a double-points final tiebreaker question.</div>
+          </div>
+        </div>
+
+        <!-- Classroom Setup Toggles -->
+        <div class="setup-options-row">
+          <label class="toggle-card">
+            <div>
+              <div style="font-size: 0.98rem; font-weight: 800;">3-Team Scoreboard</div>
+              <div style="font-size: 0.82rem; color: var(--ink-secondary);">Click team names to rename; click dot to track active turn</div>
+            </div>
+            <input type="checkbox" id="optTeams" checked onchange="syncSetupToggles()" />
+          </label>
+
+          <label class="toggle-card">
+            <div>
+              <div style="font-size: 0.98rem; font-weight: 800;">25-Second Countdown Timer</div>
+              <div style="font-size: 0.82rem; color: var(--ink-secondary);">Auto-starts per question (Shortcut: T)</div>
+            </div>
+            <input type="checkbox" id="optTimer" onchange="syncSetupToggles()" />
+          </label>
+        </div>
+
+        <div class="start-actions">
+          <button type="button" class="btn-primary-launch" onclick="startQuiz()">
+            Start Round 1 Briefing (14 Questions) →
+          </button>
+          <button type="button" class="btn-secondary-launch" onclick="openAnswerKeyModal()">
+            Preview Teacher Answer Key
+          </button>
+        </div>
+
+        <div class="shortcut-strip">
+          <span><kbd>1–4</kbd> or <kbd>A–D</kbd> Lock Team Guess</span>
+          <span><kbd>Space</kbd> / <kbd>Enter</kbd> Reveal Answer or Next</span>
+          <span><kbd>T</kbd> Toggle Timer</span>
+          <span><kbd>K</kbd> Answer Key</span>
+        </div>
+      </section>
+
+      <!-- 2. ACTIVE QUESTION VIEW -->
+      <section id="quizScreen" class="quiz-stage hidden">
+        <div class="stage-meta-bar">
+          <div class="stage-tags">
+            <span id="stageRoundTag" class="round-tag">Round 1: Text &amp; Concepts</span>
+            <span id="stageTopicTag" class="topic-tag">AMSCO p. 206</span>
+          </div>
+
+          <!-- Countdown Timer Bar -->
+          <div id="timerBarWrap" class="timer-bar-wrap hidden">
+            <div class="timer-track">
+              <div id="timerFill" class="timer-fill"></div>
+            </div>
+            <span id="timerSecText" class="timer-seconds-label">25s</span>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-box">
+          <h2 id="questionPrompt" class="question-prompt">Question loads here...</h2>
+        </div>
+
+        <!-- 4 Answer Buttons -->
+        <div id="optionsGrid" class="options-grid">
+          <!-- Injected synchronously -->
+        </div>
+
+        <!-- AMSCO Reading Evidence Box -->
+        <div id="evidenceCard" class="evidence-card hidden">
+          <div class="evidence-header">
+            <span class="evidence-title">AMSCO Reading Evidence</span>
+            <span id="evidenceCitation" class="evidence-citation">AMSCO p. 206</span>
+          </div>
+          <p id="evidenceBody" class="evidence-body">Evidence loads here...</p>
+        </div>
+
+        <!-- Bottom Navigation Controls -->
+        <div class="stage-nav-bar">
+          <button type="button" id="prevBtn" class="btn-nav" onclick="prevQuestion()">
+            ← Previous
+          </button>
+
+          <div style="display: flex; align-items: center; gap: 12px; margin-left: auto;">
+            <button type="button" id="revealBtn" class="btn-reveal" onclick="revealAnswer()">
+              Reveal Answer (Space)
+            </button>
+            <button type="button" id="nextBtn" class="btn-next hidden" onclick="nextQuestion()">
+              Next Question →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. END-OF-GAME PODIUM & DEBRIEF SCREEN -->
+      <section id="endScreen" class="end-card hidden">
+        <div class="start-kicker">
+          <span class="orange-dot"></span>
+          <span>Briefing Complete · AMSCO Topic 4.3 (pp. 206–216)</span>
+        </div>
+
+        <h2 class="start-title" style="font-size: clamp(1.6rem, 2.8vw, 2.35rem);">
+          Final Team Standings &amp; Chapter Debrief
+        </h2>
+        <p id="endSubtitle" class="start-desc" style="margin-bottom: 16px;">
+          Review the 14 reading checkpoints below before starting today's lesson.
+        </p>
+
+        <!-- 3-Team Podium -->
+        <div id="podiumGrid" class="podium-grid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- 14-Question Debrief Summary Grid -->
+        <div style="font-size: 0.9rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;">
+          All 14 AMSCO Reading Checkpoints
+        </div>
+        <div id="debriefGrid" class="debrief-grid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="start-actions">
+          <button type="button" class="btn-primary-launch" onclick="restartQuiz()">
+            Play Again (Reset Scores)
+          </button>
+          <button type="button" class="btn-secondary-launch" onclick="openAnswerKeyModal()">
+            Open Full Teacher Answer Key
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== TEACHER QUICK ANSWER KEY MODAL ==================== -->
+  <div id="answerKeyModal" class="modal-backdrop hidden" onclick="handleModalBackdrop(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 1.15rem; font-weight: 800;">Teacher Quick Answer Key (Topic 4.3)</h3>
+          <div style="font-size: 0.8rem; color: var(--ink-secondary);">Strictly sourced from AMSCO Pages 206–216</div>
+        </div>
+        <button type="button" class="util-btn" onclick="closeAnswerKeyModal()">✕ Close</button>
+      </div>
+      <div id="answerKeyList" class="modal-body">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-nav" onclick="closeAnswerKeyModal()">Close Answer Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INLINE RENAME INPUT BAR (NO PROMPT/ALERT) ==================== -->
+  <div id="renameModal" class="modal-backdrop hidden" onclick="handleRenameBackdrop(event)">
+    <div class="modal-box" style="max-width: 420px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.05rem; font-weight: 800;">Rename Team</h3>
+        <button type="button" class="util-btn" style="padding: 4px 10px;" onclick="closeRenameModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <label for="renameInput" style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: var(--ink-secondary);">
+          Enter Team Name
+        </label>
+        <input
+          id="renameInput"
+          type="text"
+          maxlength="18"
+          style="width: 100%; padding: 10px 12px; border: 2px solid var(--border-strong); border-radius: 10px; font-family: inherit; font-size: 1rem; font-weight: 800;"
+          onkeydown="if(event.key === 'Enter') saveTeamName();"
+        />
+      </div>
+      <div class="modal-footer" style="gap: 8px;">
+        <button type="button" class="btn-nav" style="padding: 8px 16px;" onclick="closeRenameModal()">Cancel</button>
+        <button type="button" class="btn-reveal" style="padding: 8px 18px; box-shadow: none;" onclick="saveTeamName()">Save Name</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SYNCHRONOUS QUIZ ENGINE ==================== -->
+  <script>
+    /* =========================================================================
+       14-QUESTION BANK STRICTLY FROM AMSCO TOPIC 4.3 (PAGES 206–216)
+       ========================================================================= */
+    const QUESTIONS = [
+      // ROUND 1: TEXT & CONCEPTS (Q1–Q5)
+      {
+        round: "Round 1: Text & Concepts",
+        isDouble: false,
+        topic: "Geopolitics & Territoriality",
+        citation: "AMSCO p. 206 — Concepts of Political Power and Territoriality",
+        question: "According to the chapter's opening section, how do states maintain sovereignty within their borders?",
+        options: [
+          "Solely through military bases along adjacent land borders",
+          "Through the consent of the people who reside there and the government's ability to negotiate internationally",
+          "By eliminating all municipal districts at the local scale",
+          "By restricting territoriality strictly to land boundaries rather than ocean waters"
+        ],
+        correctIndex: 1,
+        explanation: "Page 206 states that while states administer and defend borders and extend territoriality into oceans, they 'maintain sovereignty within their borders through the consent of the people who reside there, in addition to the government's ability to negotiate at the international level.'"
+      },
+      {
+        round: "Round 1: Text & Concepts",
+        isDouble: false,
+        topic: "Religious & Ethnic Rivalry",
+        citation: "AMSCO pp. 206–207 — Religious Conflicts",
+        question: "What historical event originally divided Sunni and Shia Muslims, and what ethnic difference compounds the modern rivalry between Saudi Arabia and Iran?",
+        options: [
+          "The fall of the Ottoman Empire in 1918; Turkish vs. Kurdish ancestry",
+          "Disagreement over who should succeed Muhammad after his death in 632; Saudis are Arabs and Iranians are Persians",
+          "The 1945 creation of the United Nations; Berber vs. Arab ancestry",
+          "Colonial borders drawn in 1884; Pashtun vs. Persian ancestry"
+        ],
+        correctIndex: 1,
+        explanation: "Pages 206–207 explain that Sunni and Shia Islam divided over Muhammad's succession after his death in 632, and the modern Saudi-Iranian rivalry adds an ethnic difference: Saudis are Arabs and Iranians are Persians."
+      },
+      {
+        round: "Round 1: Text & Concepts",
+        isDouble: false,
+        topic: "Spratly Islands Dispute",
+        citation: "AMSCO p. 207 — Economic Conflicts",
+        question: "Six governments claim sovereignty over the Spratly Islands in the South China Sea. Which of the six claimants has NOT occupied at least part of the island group, and how has China attempted to expand its holdings?",
+        options: [
+          "Vietnam has not occupied any islands; China purchased reefs from Malaysia",
+          "Brunei has not occupied any islands; China used dredging and land reclamation to build reefs into islands",
+          "The Philippines has not occupied any islands; China built floating oil rigs",
+          "Taiwan has not occupied any islands; China signed a UN seabed treaty"
+        ],
+        correctIndex: 1,
+        explanation: "Page 207 lists the six claimants (Philippines, Malaysia, Brunei, Vietnam, Taiwan, China), notes that each 'except Brunei' has occupied part of the group, and explains China expanded its holdings via 'dredging and land reclamation.'"
+      },
+      {
+        round: "Round 1: Text & Concepts",
+        isDouble: false,
+        topic: "Neocolonialism & Conditional Aid",
+        citation: "AMSCO p. 208 — Neocolonialism & Modern Globalization",
+        question: "How did conditional loans from the United States and European countries after World War II contribute to neocolonialism in newly independent states?",
+        options: [
+          "They forced former colonies to ban all exports of coffee, cacao, and bananas",
+          "They required developing countries to reduce regulations and open up to free trade, often leading to spiraling debt and political domination by richer nations",
+          "They required developing countries to raise tariffs to Great Depression levels",
+          "They transferred ownership of European transnational corporations to local governments"
+        ],
+        correctIndex: 1,
+        explanation: "Page 208 explains that the U.S. and Europe offered loans conditional on reducing regulations and opening to free trade, leading many less-developed countries (LDCs) into massive debt obligations and political domination."
+      },
+      {
+        round: "Round 1: Text & Concepts",
+        isDouble: false,
+        topic: "U.S. Centripetal & Centrifugal Forces",
+        citation: "AMSCO p. 211 — Geographic Perspectives",
+        question: "In 'Geographic Perspectives,' how did post-World War II U.S. transportation changes produce opposite effects on national connectivity?",
+        options: [
+          "Interstate highways isolated rural towns, while jet air travel connected every rural community",
+          "Interstate highways connected rural communities to cities, while jet air travel flew over rural regions, decreasing their connectivity",
+          "Both interstate highways and jet air travel reduced regional political differences between the Northeast and Southeast",
+          "Cell phones and the Internet eliminated all centrifugal forces across the United States"
+        ],
+        correctIndex: 1,
+        explanation: "Page 211 notes that the post-WWII interstate highway system connected rural communities to cities, whereas jet air travel flew from city to city over rural regions, decreasing rural connectivity."
+      },
+
+      // ROUND 2: MAPS, CHARTS & CHOKE POINTS (Q6–Q10)
+      {
+        round: "Round 2: Maps, Charts & Choke Points",
+        isDouble: false,
+        topic: "Map: Shia Regions in the Middle East",
+        citation: "AMSCO p. 207 — Map: Shia Regions in the Middle East",
+        question: "According to the 'Shia Regions in the Middle East' map, which three countries have a Shia population of MORE than 60 percent?",
+        options: [
+          "Iran, Iraq, and Azerbaijan",
+          "Iran, Syria, and Yemen",
+          "Iraq, Kuwait, and Bahrain",
+          "Saudi Arabia, Oman, and Afghanistan"
+        ],
+        correctIndex: 0,
+        explanation: "The map legend on Page 207 shades Iran, Iraq, and Azerbaijan in purple ('More than 60 percent'), while Syria, Kuwait, and Yemen are shaded in the 15 to 60 percent category."
+      },
+      {
+        round: "Round 2: Maps, Charts & Choke Points",
+        isDouble: false,
+        topic: "Bab el-Mandeb & Maritime Trade",
+        citation: "AMSCO p. 209 — Choke Points & Map",
+        question: "According to the text, roughly what percentage and annual dollar value of all global goods are transported by sea, and where does the United States maintain a naval base near the Bab el-Mandeb ('Gate of Tears')?",
+        options: [
+          "50 percent ($4 trillion annually); naval base in Oman",
+          "90 percent ($8 trillion annually); naval base in Djibouti",
+          "75 percent ($12 trillion annually); naval base in Yemen",
+          "60 percent ($5 trillion annually); naval base in Eritrea"
+        ],
+        correctIndex: 1,
+        explanation: "Page 209 reports that around 90 percent ($8 trillion annually) of global goods move by sea, and notes that the United States maintains a naval base in Djibouti near the Bab el-Mandeb strait."
+      },
+      {
+        round: "Round 2: Maps, Charts & Choke Points",
+        isDouble: false,
+        topic: "Strait of Hormuz",
+        citation: "AMSCO pp. 209–210 — Choke Points & Oil Transit Chart",
+        question: "Which choke point connects the Persian Gulf and the Gulf of Oman, carries roughly one-third of the world's natural gas and one-quarter of its oil, and recorded 18.5 million barrels per day in 2016?",
+        options: [
+          "Strait of Malacca",
+          "Suez Canal and SUMED pipeline",
+          "Strait of Hormuz",
+          "Bab el-Mandeb"
+        ],
+        correctIndex: 2,
+        explanation: "Pages 209–210 identify the Strait of Hormuz (between the Gulf of Oman and Persian Gulf) as carrying ~1/3 of global natural gas, ~1/4 of global oil, and 18.5 million barrels per day in 2016."
+      },
+      {
+        round: "Round 2: Maps, Charts & Choke Points",
+        isDouble: false,
+        topic: "Chart: 2016 World Oil Choke Points",
+        citation: "AMSCO pp. 210 & 212 — Oil Transit Volumes Bar Chart",
+        question: "Based on the 'Oil Transit Volumes Through Select Maritime Routes, 2016' bar chart, which route ranked SECOND highest in oil volume (16.0 million barrels/day), and which route ranked LOWEST (0.9 million barrels/day)?",
+        options: [
+          "Second: Cape of Good Hope (5.8M); Lowest: Turkish Straits (2.4M)",
+          "Second: Strait of Malacca (16.0M); Lowest: Panama Canal (0.9M)",
+          "Second: Suez Canal & SUMED pipeline (5.5M); Lowest: Danish Straits (3.2M)",
+          "Second: Bab el-Mandeb (4.8M); Lowest: Cape of Good Hope (5.8M)"
+        ],
+        correctIndex: 1,
+        explanation: "The 2016 EIA bar chart on Pages 210 and 212 shows Strait of Hormuz #1 (18.5M), Strait of Malacca #2 (16.0M), Cape of Good Hope #3 (5.8M), Suez/SUMED #4 (5.5M), Bab el-Mandeb #5 (4.8M), Danish Straits #6 (3.2M), Turkish Straits #7 (2.4M), and Panama Canal #8 (0.9M)."
+      },
+      {
+        round: "Round 2: Maps, Charts & Choke Points",
+        isDouble: false,
+        topic: "Crimea & The Turkish Straits",
+        citation: "AMSCO p. 210 — Choke Points",
+        question: "Why did Crimea offer a major strategic advantage to Russia when Russia claimed it in 2014?",
+        options: [
+          "It gave Russia direct control over the Suez Canal and Red Sea shipping",
+          "It gave Russian petrochemical corporations closer proximity to the Turkish Straits for exporting oil and natural gas to the Aegean and Mediterranean seas",
+          "It contained two-thirds of Europe's coal reserves",
+          "It allowed Russia to bypass the Danish Straits into the Arctic Ocean"
+        ],
+        correctIndex: 1,
+        explanation: "Page 210 explains that oil and natural gas make up ~2/3 of Russia's exports and nearly 1/3 of its GDP, and Crimea gives Russian petrochemical firms greater proximity to the Turkish Straits."
+      },
+
+      // ROUND 3: CHAPTER REVIEW & CASE STUDIES (Q11–Q14)
+      {
+        round: "Round 3: Chapter Review & Case Studies",
+        isDouble: false,
+        topic: "Slovakia Map vs. Table Analysis",
+        citation: "AMSCO pp. 213–214 — Chapter 8 Review Questions 2 & 3",
+        question: "In the Chapter 8 Review on Slovakia, the table shows Romani make up 9% of the population (more than Hungarians at 8%), yet Romani do NOT appear on the map. Why?",
+        options: [
+          "The Romani live exclusively outside Slovakia's borders",
+          "The map displays 'Majority Population' by district, and the Romani are not a majority in any single region",
+          "The chart uses qualitative data while the map uses quantitative data",
+          "Slovakia is a stateless nation without internal districts"
+        ],
+        correctIndex: 1,
+        explanation: "Pages 213–214 show the map tracks 'Majority Population' (Slovaks 81%, Hungarians 8%, Rusyns). Because Romani (9%) are dispersed rather than a local majority in any district, they do not appear on the map."
+      },
+      {
+        round: "Round 3: Chapter Review & Case Studies",
+        isDouble: false,
+        topic: "Ethnic Groups in Myanmar (Burma)",
+        citation: "AMSCO p. 215 — Chapter 8 Review Questions 5 & 6",
+        question: "According to the 'Ethnic Groups in Myanmar (Burma)' chart in the Chapter 8 Review, what percentage of the population are Burmans, and how many total ethnic groups does the government recognize?",
+        options: [
+          "81% Burmans; more than 50 ethnic groups",
+          "68% Burmans; more than 130 ethnic groups",
+          "52% Burmans; exactly 15 ethnic groups",
+          "75% Burmans; fewer than 20 ethnic groups"
+        ],
+        correctIndex: 1,
+        explanation: "Page 215's table lists Burmans at 68% (spread through the center), Shan at 9% (eastern region), Kachin at 7% (northeast region), and notes the government recognizes more than 130 ethnic groups."
+      },
+      {
+        round: "Round 3: Chapter Review & Case Studies",
+        isDouble: false,
+        topic: "Decolonization & Economic Trade Imbalance",
+        citation: "AMSCO p. 208 — Economic Self-Determination",
+        question: "Why did newly independent former colonies struggle to achieve economic self-determination even after gaining political independence?",
+        options: [
+          "They refused to join the United Nations or accept NGO food aid",
+          "Their economies relied on exporting one or a few cash crops while importing higher-value European manufactured goods, leaving imports greater than exports",
+          "They had eliminated all central government regulations immediately after World War I",
+          "European transnational corporations abandoned all mining and plantation operations"
+        ],
+        correctIndex: 1,
+        explanation: "Page 208 explains that former colonies remained focused on exporting a few cash crops or light industrial goods while relying heavily on European manufactured goods, making the value of their imports exceed their exports."
+      },
+      {
+        round: "FINAL TIEBREAKER (DOUBLE POINTS)",
+        isDouble: true,
+        topic: "Map & Data Synthesis: Arabian Peninsula",
+        citation: "AMSCO pp. 209–210 — Arabian Peninsula Choke Points Map & Bar Chart",
+        question: "FINAL TIEBREAKER: On the 'Arabian Peninsula Chokepoints' map, which pipeline runs parallel to the Suez Canal in Egypt, and how many millions of barrels of oil per day passed through the Suez Canal and that pipeline combined in 2016?",
+        options: [
+          "Trans-Arabian Pipeline; 16.0 million barrels per day",
+          "SUMED Pipeline; 5.5 million barrels per day",
+          "Hormuz Bypass Pipeline; 18.5 million barrels per day",
+          "Aden Connector Pipeline; 4.8 million barrels per day"
+        ],
+        correctIndex: 1,
+        explanation: "The map on Page 209 labels the 'SUMED Pipeline' running alongside the Suez Canal in Egypt, and the 2016 chart on Page 210 records 'Suez Canal and SUMED pipeline' at 5.5 million barrels per day."
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE
+       ========================================================================= */
+    let currentIndex = 0;
+    let isRevealed = false;
+    let userGuesses = new Array(QUESTIONS.length).fill(null);
+
+    let teamsEnabled = true;
+    let teamNames = ["Team 1", "Team 2", "Team 3"];
+    let teamScores = [0, 0, 0];
+    let activeTeamIndex = 0;
+    let renamingTeamIdx = null;
+
+    let timerEnabled = false;
+    let timerSeconds = 25;
+    let timerInterval = null;
+
+    /* =========================================================================
+       DOM REFERENCES
+       ========================================================================= */
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const endScreen = document.getElementById("endScreen");
+    const scoreboardWrap = document.getElementById("scoreboardWrap");
+    const topRoundPill = document.getElementById("topRoundPill");
+    const qCounterPill = document.getElementById("qCounterPill");
+    const qCurrentNum = document.getElementById("qCurrentNum");
+    const stageRoundTag = document.getElementById("stageRoundTag");
+    const stageTopicTag = document.getElementById("stageTopicTag");
+    const questionPrompt = document.getElementById("questionPrompt");
+    const optionsGrid = document.getElementById("optionsGrid");
+    const evidenceCard = document.getElementById("evidenceCard");
+    const evidenceCitation = document.getElementById("evidenceCitation");
+    const evidenceBody = document.getElementById("evidenceBody");
+    const revealBtn = document.getElementById("revealBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const timerToggleBtn = document.getElementById("timerToggleBtn");
+    const timerBtnLabel = document.getElementById("timerBtnLabel");
+    const timerBarWrap = document.getElementById("timerBarWrap");
+    const timerFill = document.getElementById("timerFill");
+    const timerSecText = document.getElementById("timerSecText");
+
+    /* =========================================================================
+       TEAM SCOREBOARD & TURN MANAGEMENT
+       ========================================================================= */
+    function syncSetupToggles() {
+      teamsEnabled = document.getElementById("optTeams").checked;
+      timerEnabled = document.getElementById("optTimer").checked;
+      scoreboardWrap.classList.toggle("hidden", !teamsEnabled);
+      updateTimerButtonUI();
+    }
+
+    function setActiveTeam(idx) {
+      activeTeamIndex = idx;
+      for (let i = 0; i < 3; i++) {
+        const card = document.getElementById("teamCard" + i);
+        if (card) {
+          card.classList.toggle("active-turn", i === activeTeamIndex);
+        }
+      }
+    }
+
+    function adjustScore(idx, delta) {
+      teamScores[idx] = Math.max(0, teamScores[idx] + delta);
+      const scoreEl = document.getElementById("teamScore" + idx);
+      if (scoreEl) scoreEl.textContent = teamScores[idx];
+    }
+
+    function renameTeam(idx) {
+      renamingTeamIdx = idx;
+      const input = document.getElementById("renameInput");
+      input.value = teamNames[idx];
+      document.getElementById("renameModal").classList.remove("hidden");
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 30);
+    }
+
+    function saveTeamName() {
+      if (renamingTeamIdx === null) return;
+      const val = document.getElementById("renameInput").value.trim();
+      if (val) {
+        teamNames[renamingTeamIdx] = val;
+        document.getElementById("teamName" + renamingTeamIdx).textContent = val;
+      }
+      closeRenameModal();
+    }
+
+    function closeRenameModal() {
+      renamingTeamIdx = null;
+      document.getElementById("renameModal").classList.add("hidden");
+    }
+
+    function handleRenameBackdrop(e) {
+      if (e.target && e.target.id === "renameModal") closeRenameModal();
+    }
+
+    /* =========================================================================
+       25-SECOND COUNTDOWN TIMER
+       ========================================================================= */
+    function toggleTimer() {
+      timerEnabled = !timerEnabled;
+      const optCheckbox = document.getElementById("optTimer");
+      if (optCheckbox) optCheckbox.checked = timerEnabled;
+      updateTimerButtonUI();
+
+      if (!quizScreen.classList.contains("hidden")) {
+        if (timerEnabled && !isRevealed) {
+          startQuestionTimer();
+        } else {
+          stopQuestionTimer();
+          timerBarWrap.classList.toggle("hidden", !timerEnabled);
+        }
+      }
+    }
+
+    function updateTimerButtonUI() {
+      if (timerEnabled) {
+        timerToggleBtn.classList.add("timer-on");
+        timerBtnLabel.textContent = "Timer: 25s";
+      } else {
+        timerToggleBtn.classList.remove("timer-on");
+        timerBtnLabel.textContent = "Timer: Off";
+        timerBarWrap.classList.add("hidden");
+      }
+    }
+
+    function startQuestionTimer() {
+      stopQuestionTimer();
+      if (!timerEnabled || isRevealed) {
+        timerBarWrap.classList.add("hidden");
+        return;
+      }
+      timerSeconds = 25;
+      timerBarWrap.classList.remove("hidden");
+      renderTimerVisual();
+
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        renderTimerVisual();
+        if (timerSeconds <= 0) {
+          stopQuestionTimer();
+          timerSecText.textContent = "0s";
+        }
+      }, 1000);
+    }
+
+    function stopQuestionTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function renderTimerVisual() {
+      const pct = Math.max(0, (timerSeconds / 25) * 100);
+      timerFill.style.width = pct + "%";
+      timerSecText.textContent = timerSeconds + "s";
+
+      if (timerSeconds <= 6) {
+        timerFill.style.backgroundColor = "#B91C1C";
+      } else if (timerSeconds <= 12) {
+        timerFill.style.backgroundColor = "#EA5B0C";
+      } else {
+        timerFill.style.backgroundColor = "#1D4ED8";
+      }
+    }
+
+    /* =========================================================================
+       QUIZ FLOW & RENDERING
+       ========================================================================= */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function startQuiz() {
+      teamsEnabled = document.getElementById("optTeams").checked;
+      timerEnabled = document.getElementById("optTimer").checked;
+      updateTimerButtonUI();
+
+      currentIndex = 0;
+      isRevealed = false;
+      userGuesses = new Array(QUESTIONS.length).fill(null);
+
+      startScreen.classList.add("hidden");
+      endScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      qCounterPill.classList.remove("hidden");
+      scoreboardWrap.classList.toggle("hidden", !teamsEnabled);
+
+      renderQuestion(true);
+    }
+
+    function returnToStart() {
+      stopQuestionTimer();
+      quizScreen.classList.add("hidden");
+      endScreen.classList.add("hidden");
+      qCounterPill.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+      topRoundPill.textContent = "3-Round Briefing";
+    }
+
+    function restartQuiz() {
+      teamScores = [0, 0, 0];
+      for (let i = 0; i < 3; i++) {
+        document.getElementById("teamScore" + i).textContent = "0";
+      }
+      setActiveTeam(0);
+      startQuiz();
+    }
+
+    function renderQuestion(resetTimer) {
+      const q = QUESTIONS[currentIndex];
+      const letters = ["A", "B", "C", "D"];
+      const guessIdx = userGuesses[currentIndex];
+
+      qCurrentNum.textContent = currentIndex + 1;
+      topRoundPill.textContent = q.round;
+      stageRoundTag.textContent = q.round;
+      stageRoundTag.classList.toggle("double-points", Boolean(q.isDouble));
+      stageTopicTag.textContent = q.topic;
+      questionPrompt.textContent = q.question;
+
+      prevBtn.disabled = currentIndex === 0;
+
+      optionsGrid.innerHTML = q.options.map((optText, idx) => {
+        let btnClass = "option-btn";
+        let pillHTML = "";
+
+        if (!isRevealed) {
+          if (guessIdx === idx) {
+            btnClass += " selected-guess";
+            const activeTeamLabel = teamsEnabled ? teamNames[activeTeamIndex] + " Guess" : "Class Guess";
+            pillHTML = `<span class="option-status-pill pill-guess">${escapeHTML(activeTeamLabel)}</span>`;
+          }
+        } else {
+          btnClass += " locked";
+          if (idx === q.correctIndex) {
+            btnClass += " revealed-correct";
+            pillHTML = `<span class="option-status-pill pill-correct">Correct</span>`;
+          } else if (guessIdx === idx) {
+            btnClass += " revealed-wrong-guess";
+            pillHTML = `<span class="option-status-pill pill-missed">Missed</span>`;
+          } else {
+            btnClass += " revealed-dimmed";
+          }
+        }
+
+        return `
+          <button type="button" class="${btnClass}" onclick="selectOption(${idx})">
+            <span class="option-letter">${letters[idx]}</span>
+            <span class="option-label-text">${escapeHTML(optText)}</span>
+            ${pillHTML}
+          </button>
+        `;
+      }).join("");
+
+      if (isRevealed) {
+        evidenceCitation.textContent = q.citation;
+        evidenceBody.textContent = q.explanation;
+        evidenceCard.classList.remove("hidden");
+
+        revealBtn.classList.add("hidden");
+        nextBtn.classList.remove("hidden");
+        nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "Finish & View Podium →" : "Next Question →";
+      } else {
+        evidenceCard.classList.add("hidden");
+        revealBtn.classList.remove("hidden");
+        nextBtn.classList.add("hidden");
+        if (resetTimer) {
+          startQuestionTimer();
+        }
+      }
+    }
+
+    function selectOption(idx) {
+      if (isRevealed) return;
+      userGuesses[currentIndex] = (userGuesses[currentIndex] === idx) ? null : idx;
+      renderQuestion(false);
+    }
+
+    function revealAnswer() {
+      if (isRevealed) return;
+      isRevealed = true;
+      stopQuestionTimer();
+      renderQuestion(false);
+    }
+
+    function nextQuestion() {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        isRevealed = false;
+        if (teamsEnabled) {
+          setActiveTeam((activeTeamIndex + 1) % 3);
+        }
+        renderQuestion(true);
+      } else {
+        showEndScreen();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        isRevealed = false;
+        renderQuestion(true);
+      }
+    }
+
+    function showEndScreen() {
+      stopQuestionTimer();
+      quizScreen.classList.add("hidden");
+      qCounterPill.classList.add("hidden");
+      endScreen.classList.remove("hidden");
+      topRoundPill.textContent = "Final Standings";
+
+      // Build Team Podium
+      const podiumGrid = document.getElementById("podiumGrid");
+      if (teamsEnabled) {
+        podiumGrid.classList.remove("hidden");
+        const ranked = [0, 1, 2]
+          .map(i => ({ idx: i, name: teamNames[i], score: teamScores[i] }))
+          .sort((a, b) => b.score - a.score);
+
+        const topScore = ranked[0].score;
+        podiumGrid.innerHTML = ranked.map((team, rankPos) => {
+          const isWinner = topScore > 0 && team.score === topScore;
+          const rankLabel = topScore === 0
+            ? "Team Standings"
+            : (isWinner ? "1st Place" : (rankPos === 1 ? "2nd Place" : "3rd Place"));
+
+          return `
+            <div class="podium-box ${isWinner ? "winner" : ""}">
+              <span class="podium-rank">${rankLabel}</span>
+              <div class="podium-team-name">${escapeHTML(team.name)}</div>
+              <div class="podium-points">${team.score} <span style="font-size: 0.95rem; font-weight: 700; color: var(--ink-secondary);">pts</span></div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        podiumGrid.classList.add("hidden");
+      }
+
+      // Build 14-Question Debrief Grid
+      const letters = ["A", "B", "C", "D"];
+      const debriefGrid = document.getElementById("debriefGrid");
+      debriefGrid.innerHTML = QUESTIONS.map((q, idx) => `
+        <div class="debrief-item">
+          <div style="font-size: 0.72rem; font-weight: 800; color: var(--accent-orange); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px;">
+            Q${idx + 1} · ${escapeHTML(q.citation.split("—")[0].trim())}
+          </div>
+          <div style="font-size: 0.9rem; font-weight: 800; margin-bottom: 6px;">
+            ${escapeHTML(q.topic)}
+          </div>
+          <div style="font-size: 0.8rem; font-weight: 700; color: #052E16; background-color: var(--accent-green-bg); padding: 5px 8px; border-radius: 6px;">
+            ${letters[q.correctIndex]}) ${escapeHTML(q.options[q.correctIndex])}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* =========================================================================
+       TEACHER QUICK ANSWER KEY MODAL
+       ========================================================================= */
+    function openAnswerKeyModal() {
+      const list = document.getElementById("answerKeyList");
+      const letters = ["A", "B", "C", "D"];
+      list.innerHTML = QUESTIONS.map((q, idx) => `
+        <div class="key-item">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-bottom: 4px;">
+            <span style="font-size: 0.78rem; font-weight: 800; color: var(--accent-orange); text-transform: uppercase;">
+              Question ${idx + 1} · ${escapeHTML(q.round)}
+            </span>
+            <span style="font-size: 0.75rem; font-weight: 800; background-color: var(--bg-muted); padding: 2px 8px; border-radius: 6px;">
+              ${escapeHTML(q.citation)}
+            </span>
+          </div>
+          <div style="font-size: 0.96rem; font-weight: 800; margin-bottom: 4px;">
+            ${escapeHTML(q.question)}
+          </div>
+          <div class="key-answer-pill">
+            Correct: ${letters[q.correctIndex]}) ${escapeHTML(q.options[q.correctIndex])}
+          </div>
+          <p style="font-size: 0.83rem; font-weight: 600; color: var(--ink-secondary); margin-top: 6px;">
+            ${escapeHTML(q.explanation)}
+          </p>
+        </div>
+      `).join("");
+
+      document.getElementById("answerKeyModal").classList.remove("hidden");
+    }
+
+    function closeAnswerKeyModal() {
+      document.getElementById("answerKeyModal").classList.add("hidden");
+    }
+
+    function handleModalBackdrop(e) {
+      if (e.target && e.target.id === "answerKeyModal") closeAnswerKeyModal();
+    }
+
+    /* =========================================================================
+       KEYBOARD SHORTCUTS FOR CLASSROOM PROJECTOR
+       ========================================================================= */
+    document.addEventListener("keydown", function (e) {
+      const keyModalOpen = !document.getElementById("answerKeyModal").classList.contains("hidden");
+      const renameModalOpen = !document.getElementById("renameModal").classList.contains("hidden");
+
+      if (keyModalOpen) {
+        if (e.key === "Escape") closeAnswerKeyModal();
+        return;
+      }
+      if (renameModalOpen) {
+        if (e.key === "Escape") closeRenameModal();
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+
+      if (key === "t") {
+        e.preventDefault();
+        toggleTimer();
+        return;
+      }
+
+      if (key === "k") {
+        e.preventDefault();
+        openAnswerKeyModal();
+        return;
+      }
+
+      if (!startScreen.classList.contains("hidden")) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          startQuiz();
+        }
+        return;
+      }
+
+      if (!quizScreen.classList.contains("hidden")) {
+        if (key === "1" || key === "a") selectOption(0);
+        else if (key === "2" || key === "b") selectOption(1);
+        else if (key === "3" || key === "c") selectOption(2);
+        else if (key === "4" || key === "d") selectOption(3);
+        else if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") {
+          e.preventDefault();
+          if (!isRevealed) revealAnswer();
+          else nextQuestion();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          prevQuestion();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
