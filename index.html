@@ -24,7 +24,7 @@
       --accent-green: #15803D;
       --accent-green-bg: #DCFCE7;
       --border-strong: #141414;
-      --border-subtle: #D4D4CE;
+      --border-subtle: #D0D0C8;
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
@@ -67,46 +67,66 @@
     .header-top {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
       padding: 20px 0 18px;
       border-bottom: 2px solid var(--bg-muted);
     }
 
-    .eyebrow {
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .course-badge-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.75rem;
-      font-weight: 700;
+      gap: 10px;
+    }
+
+    .course-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--ink-secondary);
-      margin-bottom: 6px;
+      letter-spacing: 0.1em;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
     }
 
     .eyebrow-dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background-color: var(--accent-orange);
       display: inline-block;
     }
 
+    .repo-hint {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      letter-spacing: 0.02em;
+    }
+
     .site-title {
-      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+      font-size: clamp(1.6rem, 2.7vw, 2.35rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       color: var(--ink-primary);
-      line-height: 1.15;
+      line-height: 1.12;
     }
 
     .site-subtitle {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 600;
       color: var(--ink-secondary);
-      margin-top: 4px;
     }
 
     .header-actions {
@@ -120,13 +140,13 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 14px;
-      background-color: var(--bg-canvas);
-      border: 2px solid var(--border-strong);
+      padding: 9px 15px;
+      background-color: var(--accent-green-bg);
+      border: 2px solid var(--accent-green);
       border-radius: var(--radius-md);
       font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--ink-primary);
+      font-weight: 800;
+      color: var(--accent-green);
     }
 
     .live-pulse-dot {
@@ -173,7 +193,7 @@
       align-items: center;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
       flex: 1 1 auto;
       scrollbar-width: none;
     }
@@ -264,8 +284,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
-      font-size: 0.85rem;
+      margin-bottom: 22px;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--ink-secondary);
       text-transform: uppercase;
@@ -305,7 +325,7 @@
     }
 
     .unit-heading {
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: 800;
       color: var(--ink-primary);
       letter-spacing: -0.015em;
@@ -329,30 +349,31 @@
 
     .topic-card {
       background-color: var(--bg-surface);
-      border: 2px solid var(--border-strong);
+      border: 2px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
     .topic-card.is-live {
-      border-width: 3px;
+      background-color: var(--bg-surface);
+      border: 2.5px solid var(--accent-orange);
       box-shadow: 0 6px 0 var(--ink-primary);
     }
 
     .topic-card.is-live:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 0 var(--accent-orange);
-      border-color: var(--accent-orange);
+      border-color: var(--ink-primary);
     }
 
     .topic-card.is-soon {
       background-color: #FAFAF8;
-      border-color: #B8B8B0;
+      border: 2px solid var(--border-subtle);
     }
 
     .card-top-row {
@@ -375,7 +396,7 @@
     }
 
     .topic-card.is-live .topic-code {
-      background-color: var(--ink-primary);
+      background-color: var(--accent-orange);
       color: #FFFFFF;
     }
 
@@ -403,7 +424,7 @@
     }
 
     .card-title {
-      font-size: 1.12rem;
+      font-size: 1.14rem;
       font-weight: 800;
       color: var(--ink-primary);
       line-height: 1.28;
@@ -443,7 +464,7 @@
       color: #FFFFFF;
       border: 2px solid var(--border-strong);
       font-size: 0.88rem;
-      font-weight: 800;
+      font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       transition: background-color 0.15s ease, transform 0.1s ease;
@@ -622,29 +643,32 @@
   <header class="site-header">
     <div class="container">
       <div class="header-top">
-        <div>
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span>AMSCO Course Directory · watashiwajei.github.io/aphid_games</span>
+        <div class="brand-block">
+          <div class="course-badge-row">
+            <span class="course-pill">
+              <span class="eyebrow-dot"></span>
+              <span>AP HUMAN GEOGRAPHY</span>
+            </span>
+            <span class="repo-hint">watashiwajei.github.io/aphid_games</span>
           </div>
-          <h1 class="site-title">AP Human Geography — Reading Check Hub</h1>
-          <p class="site-subtitle">AMSCO Topic Quizzes · Classroom Projector Edition</p>
+          <h1 class="site-title">Reading Check Hub</h1>
+          <p class="site-subtitle">Classroom Projector Games &amp; AMSCO Chapter Checks</p>
         </div>
 
         <div class="header-actions">
           <div class="status-counter-pill">
             <span class="live-pulse-dot"></span>
-            <span id="liveCounterText">1 Live · 44 Topics</span>
+            <span id="liveCounterText">2 Live Quizzes</span>
           </div>
           <button type="button" class="btn-outline" onclick="openHelperModal()">
-            + Add Quiz Link
+            + Add / Edit Quiz Link
           </button>
         </div>
       </div>
 
       <div class="filter-toolbar">
         <nav id="unitFilterBar" class="unit-filter-bar" aria-label="Filter by Course Unit">
-          <!-- Unit filter buttons injected immediately by script below -->
+          <!-- Unit filter pills injected synchronously below -->
         </nav>
 
         <div class="search-box">
@@ -672,7 +696,7 @@
       </div>
 
       <div id="unitsContainer">
-        <!-- Unit sections & topic cards injected immediately by script below -->
+        <!-- Unit sections & topic cards injected synchronously below -->
       </div>
 
       <div id="emptyState" class="empty-state">
@@ -695,16 +719,16 @@
     </div>
   </footer>
 
-  <!-- ==================== TEACHER "+ ADD QUIZ LINK" MODAL ==================== -->
+  <!-- ==================== TEACHER "+ ADD / EDIT QUIZ LINK" MODAL ==================== -->
   <div id="helperModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 class="modal-title">+ Add or Activate a Quiz Link</h2>
+        <h2 class="modal-title">+ Add / Edit Quiz Link</h2>
         <button type="button" class="btn-outline" style="padding: 4px 10px;" onclick="closeHelperModal()">✕</button>
       </div>
       <div class="modal-body">
         <p style="font-size: 0.85rem; color: var(--ink-secondary);">
-          Fill in the details for a new HTML quiz you uploaded to GitHub, then copy the generated snippet into <span class="code-pill">const QUIZZES</span> in <span class="code-pill">index.html</span>.
+          Enter the details for a new HTML quiz you uploaded to <span class="code-pill">aphid_games</span>, then copy the snippet into <span class="code-pill">const QUIZZES</span> in <span class="code-pill">index.html</span>.
         </p>
 
         <div class="form-grid-3">
@@ -722,22 +746,22 @@
           </div>
           <div>
             <label class="field-label" for="genCode">Topic Code</label>
-            <input id="genCode" class="field-input" type="text" value="4.3" oninput="updateCodeSnippet()" />
+            <input id="genCode" class="field-input" type="text" value="4.4" oninput="updateCodeSnippet()" />
           </div>
           <div>
             <label class="field-label" for="genMeta">Questions / Pages</label>
-            <input id="genMeta" class="field-input" type="text" value="12 Questions · AMSCO pp. 206–211" oninput="updateCodeSnippet()" />
+            <input id="genMeta" class="field-input" type="text" value="AMSCO pp. 212–216" oninput="updateCodeSnippet()" />
           </div>
         </div>
 
         <div class="form-grid-2">
           <div>
             <label class="field-label" for="genTitle">Topic Title</label>
-            <input id="genTitle" class="field-input" type="text" value="Political Power and Territoriality" oninput="updateCodeSnippet()" />
+            <input id="genTitle" class="field-input" type="text" value="Defining Political Boundaries" oninput="updateCodeSnippet()" />
           </div>
           <div>
             <label class="field-label" for="genFile">GitHub HTML Filename</label>
-            <input id="genFile" class="field-input" type="text" value="aphg_4_3_reading_check_quiz_game.html" oninput="updateCodeSnippet()" />
+            <input id="genFile" class="field-input" type="text" value="aphg_4_4_reading_check.html" oninput="updateCodeSnippet()" />
           </div>
         </div>
 
@@ -763,50 +787,49 @@
        COURSE UNITS METADATA
        ========================================================================= */
     const UNITS = [
-      { id: 1, shortLabel: "Unit 1: Thinking Geographically", title: "Thinking Geographically" },
-      { id: 2, shortLabel: "Unit 2: Population & Migration", title: "Population and Migration Patterns and Processes" },
-      { id: 3, shortLabel: "Unit 3: Cultural Patterns", title: "Cultural Patterns and Processes" },
-      { id: 4, shortLabel: "Unit 4: Political Patterns (10)", title: "Political Patterns and Processes" },
-      { id: 5, shortLabel: "Unit 5: Agriculture & Rural Land-Use (12)", title: "Agriculture and Rural Land-Use Patterns and Processes" },
-      { id: 6, shortLabel: "Unit 6: Cities & Urban Land-Use (11)", title: "Cities and Urban Land-Use Patterns and Processes" },
-      { id: 7, shortLabel: "Unit 7: Industrial & Economic Development (8)", title: "Industrial and Economic Development Patterns and Processes" }
+      { id: 1, pillLabel: "Unit 1", title: "Thinking Geographically" },
+      { id: 2, pillLabel: "Unit 2", title: "Population & Migration Patterns & Processes" },
+      { id: 3, pillLabel: "Unit 3", title: "Cultural Patterns & Processes" },
+      { id: 4, pillLabel: "Unit 4", title: "Political Patterns & Processes" },
+      { id: 5, pillLabel: "Unit 5", title: "Agriculture & Rural Land-Use Patterns & Processes" },
+      { id: 6, pillLabel: "Unit 6", title: "Cities & Urban Land-Use Patterns & Processes" },
+      { id: 7, pillLabel: "Unit 7", title: "Industrial & Economic Development Patterns & Processes" }
     ];
 
     /* =========================================================================
-       TEACHER QUIZ REGISTRY (44 TOTAL ITEMS ACROSS UNITS 1–7)
-       - Flip status from "soon" to "live" and add the exact HTML filename to activate.
+       TEACHER QUIZ REGISTRY (44 ITEMS ACROSS UNITS 1–7)
        ========================================================================= */
     const QUIZZES = [
-      // UNITS 1–3: UNIT OVERVIEW CARDS (1 card per unit)
+      // UNITS 1–3: SINGLE UNIT OVERVIEW CARDS
       {
         unit: 1,
-        code: "1.1–1.7",
+        code: "Unit 1",
         title: "Thinking Geographically",
         meta: "Unit 1 Overview",
         file: "",
         status: "soon",
-        summary: "Spatial concepts, map projections, geographic data, scale of analysis, and regionalization."
+        summary: "Spatial concepts, geographic data, scales of analysis, regional analysis."
       },
       {
         unit: 2,
-        code: "2.1–2.12",
-        title: "Population and Migration Patterns and Processes",
+        code: "Unit 2",
+        title: "Population & Migration Patterns & Processes",
         meta: "Unit 2 Overview",
         file: "",
         status: "soon",
-        summary: "Population distribution, Demographic Transition Model, population pyramids, and migration theories."
+        summary: "Population distribution, demographic transition, Malthusian theory, migration causes/effects."
       },
       {
         unit: 3,
-        code: "3.1–3.8",
-        title: "Cultural Patterns and Processes",
+        code: "Unit 3",
+        title: "Cultural Patterns & Processes",
         meta: "Unit 3 Overview",
         file: "",
         status: "soon",
-        summary: "Cultural landscapes, types of diffusion, language families, and universalizing vs. ethnic religions."
+        summary: "Cultural landscapes, diffusion, language, religion, globalization."
       },
 
-      // UNIT 4: POLITICAL PATTERNS AND PROCESSES (10 topics: 4.1–4.10)
+      // UNIT 4: POLITICAL PATTERNS & PROCESSES (10 CED TOPICS: 4.1–4.10)
       {
         unit: 4,
         code: "4.1",
@@ -823,16 +846,16 @@
         meta: "12 Questions · AMSCO pp. 198–205",
         file: "aphg_4_2_reading_check_quiz_game.html",
         status: "live",
-        summary: "Sovereignty, Italian unification, colonialism, Berlin Conference, Cold War, and devolution."
+        summary: "Nation-states, centripetal & centrifugal forces, imperialism, colonialism, decolonization, Cold War, and devolution."
       },
       {
         unit: 4,
         code: "4.3",
-        title: "Political Power and Territoriality",
-        meta: "AMSCO pp. 206–211",
-        file: "",
-        status: "soon",
-        summary: "Neocolonialism, shatterbelts, choke points, and expressions of territorial control."
+        title: "Political Power & Territoriality",
+        meta: "14 Questions · AMSCO pp. 206–216",
+        file: "aphg_4_3_reading_check.html",
+        status: "live",
+        summary: "Geopolitics, territoriality, religious & economic conflicts, neocolonialism, and strategic maritime choke points."
       },
       {
         unit: 4,
@@ -891,14 +914,14 @@
       {
         unit: 4,
         code: "4.10",
-        title: "Consequences of Centrifugal and Centripetal Forces",
+        title: "Consequences of Centrifugal & Centripetal Forces",
         meta: "AMSCO pp. 248–252",
         file: "",
         status: "soon",
         summary: "Failed states, uneven development, and ethnonationalism."
       },
 
-      // UNIT 5: AGRICULTURE AND RURAL LAND-USE PATTERNS AND PROCESSES (12 topics: 5.1–5.12)
+      // UNIT 5: AGRICULTURE & RURAL LAND-USE PATTERNS & PROCESSES (12 CED TOPICS: 5.1–5.12)
       {
         unit: 5,
         code: "5.1",
@@ -1008,7 +1031,7 @@
         summary: "Gendered roles in food production, land ownership barriers, and rural economic development."
       },
 
-      // UNIT 6: CITIES AND URBAN LAND-USE PATTERNS AND PROCESSES (11 topics: 6.1–6.11)
+      // UNIT 6: CITIES & URBAN LAND-USE PATTERNS & PROCESSES (11 CED TOPICS: 6.1–6.11)
       {
         unit: 6,
         code: "6.1",
@@ -1109,7 +1132,7 @@
         summary: "Urban sprawl, urban heat islands, brownfields, sanitation, and ecological footprints."
       },
 
-      // UNIT 7: INDUSTRIAL AND ECONOMIC DEVELOPMENT PATTERNS AND PROCESSES (8 topics: 7.1–7.8)
+      // UNIT 7: INDUSTRIAL & ECONOMIC DEVELOPMENT PATTERNS & PROCESSES (8 CED TOPICS: 7.1–7.8)
       {
         unit: 7,
         code: "7.1",
@@ -1200,10 +1223,9 @@
 
     function updateHeaderStats(visibleTotal) {
       const liveCount = QUIZZES.filter(q => q.status === "live").length;
-      const totalCount = QUIZZES.length;
       const counterEl = document.getElementById("liveCounterText");
       if (counterEl) {
-        counterEl.textContent = `${liveCount} Live · ${totalCount} Topics`;
+        counterEl.textContent = `${liveCount} Live ${liveCount === 1 ? "Quiz" : "Quizzes"}`;
       }
 
       const activeUnitEl = document.getElementById("activeUnitLabel");
@@ -1227,11 +1249,11 @@
       if (!bar) return;
 
       const allPillActive = activeUnitFilter === "all" ? "active" : "";
-      let html = `<button type="button" class="unit-pill ${allPillActive}" onclick="setUnitFilter('all')">All Units (${QUIZZES.length})</button>`;
+      let html = `<button type="button" class="unit-pill ${allPillActive}" onclick="setUnitFilter('all')">All Units</button>`;
 
       UNITS.forEach(u => {
         const isActive = String(activeUnitFilter) === String(u.id) ? "active" : "";
-        html += `<button type="button" class="unit-pill ${isActive}" onclick="setUnitFilter(${u.id})">${escapeHTML(u.shortLabel)}</button>`;
+        html += `<button type="button" class="unit-pill ${isActive}" onclick="setUnitFilter(${u.id})">${escapeHTML(u.pillLabel)}</button>`;
       });
 
       bar.innerHTML = html;
@@ -1303,7 +1325,7 @@
         : `<span class="status-badge soon">Coming Soon</span>`;
 
       const actionHTML = isLive
-        ? `<a href="${escapeHTML(item.file)}" target="_blank" rel="noopener noreferrer" class="launch-btn">Launch Quiz <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>`
+        ? `<a href="${escapeHTML(item.file)}" target="_blank" rel="noopener noreferrer" class="launch-btn">Launch Quiz ↗</a>`
         : `<span class="soon-btn">Coming Soon</span>`;
 
       return `
@@ -1353,7 +1375,7 @@
     }
 
     /* =========================================================================
-       TEACHER "+ ADD QUIZ LINK" MODAL HELPERS
+       TEACHER "+ ADD / EDIT QUIZ LINK" MODAL HELPERS
        ========================================================================= */
     function openHelperModal() {
       updateCodeSnippet();
@@ -1374,7 +1396,7 @@
 
     function updateCodeSnippet() {
       const unit = document.getElementById("genUnit").value;
-      const code = document.getElementById("genCode").value.trim() || "4.3";
+      const code = document.getElementById("genCode").value.trim() || "4.4";
       const meta = document.getElementById("genMeta").value.trim() || "12 Questions";
       const title = document.getElementById("genTitle").value.trim() || "Topic Title";
       const file = document.getElementById("genFile").value.trim() || "quiz.html";
@@ -1414,7 +1436,6 @@
       document.body.removeChild(textArea);
     }
 
-    // Keyboard Escape closes modal
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         closeHelperModal();
@@ -1422,7 +1443,7 @@
     });
 
     /* =========================================================================
-       IMMEDIATE SYNCHRONOUS INITIALIZATION (RUNS IMMEDIATELY ON PARSE)
+       IMMEDIATE SYNCHRONOUS INITIALIZATION
        ========================================================================= */
     try {
       renderFilterBar();
