@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APHG 4.2: Political Processes — Reading Check</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans for clean classroom legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Century Gothic"', 'Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Century Gothic"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F8FAFC',
+            ink: '#0F172A',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle transitions and projector optimization */
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .option-card {
+      transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .option-card:hover:not(.locked) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    .option-card:active:not(.locked) {
+      transform: translateY(0px);
+    }
+
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-reveal {
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
+
+    /* Custom scrollbar for teacher modal */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[#F8FAFC] text-[#0F172A]">
+
+  <!-- ==================== TOP PROJECTOR NAVIGATION BAR ==================== -->
+  <header class="w-full bg-white border-b border-slate-200 px-4 sm:px-8 py-3 shadow-xs sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Left: Course Tag & Title -->
+      <div class="flex items-center gap-3">
+        <button onclick="returnToStart()" title="Return to Title Screen" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold text-xs sm:text-sm tracking-wide">
+            APHG 4.2
+          </span>
+          <h1 class="font-display font-bold text-base sm:text-xl text-slate-900 tracking-tight group-hover:text-indigo-700 transition-colors">
+            Political Processes — Reading Check
+          </h1>
+        </button>
+      </div>
+
+      <!-- Center: Optional 3-Team Scoreboard -->
+      <div id="scoreboardBar" class="hidden flex items-center gap-2 sm:gap-3 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+        <!-- Team A -->
+        <div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+          <span class="font-bold text-xs sm:text-sm text-slate-700">Team A</span>
+          <span id="scoreA" class="font-extrabold text-sm sm:text-base text-slate-900 min-w-[1.25rem] text-center">0</span>
+          <div class="flex items-center gap-0.5 ml-1">
+            <button onclick="adjustScore('A', 1)" class="w-6 h-6 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center border border-emerald-200 transition-colors" title="Add 1 point to Team A">+1</button>
+            <button onclick="adjustScore('A', -1)" class="w-5 h-6 rounded-md bg-slate-50 hover:bg-slate-200 text-slate-500 font-bold text-xs flex items-center justify-center transition-colors" title="Subtract 1 point from Team A">-1</button>
+          </div>
+        </div>
+
+        <!-- Team B -->
+        <div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          <span class="font-bold text-xs sm:text-sm text-slate-700">Team B</span>
+          <span id="scoreB" class="font-extrabold text-sm sm:text-base text-slate-900 min-w-[1.25rem] text-center">0</span>
+          <div class="flex items-center gap-0.5 ml-1">
+            <button onclick="adjustScore('B', 1)" class="w-6 h-6 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center border border-emerald-200 transition-colors" title="Add 1 point to Team B">+1</button>
+            <button onclick="adjustScore('B', -1)" class="w-5 h-6 rounded-md bg-slate-50 hover:bg-slate-200 text-slate-500 font-bold text-xs flex items-center justify-center transition-colors" title="Subtract 1 point from Team B">-1</button>
+          </div>
+        </div>
+
+        <!-- Team C -->
+        <div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+          <span class="font-bold text-xs sm:text-sm text-slate-700">Team C</span>
+          <span id="scoreC" class="font-extrabold text-sm sm:text-base text-slate-900 min-w-[1.25rem] text-center">0</span>
+          <div class="flex items-center gap-0.5 ml-1">
+            <button onclick="adjustScore('C', 1)" class="w-6 h-6 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center border border-emerald-200 transition-colors" title="Add 1 point to Team C">+1</button>
+            <button onclick="adjustScore('C', -1)" class="w-5 h-6 rounded-md bg-slate-50 hover:bg-slate-200 text-slate-500 font-bold text-xs flex items-center justify-center transition-colors" title="Subtract 1 point from Team C">-1</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Question Counter, Timer Toggle & Teacher Key -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Timer Pill -->
+        <button id="timerToggleBtn" onclick="toggleTimer()" title="Toggle 20s Countdown Timer (Shortcut: T)" class="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition-colors">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="13" r="8"></circle>
+            <path d="M12 9v4l2.5 1.5"></path>
+            <path d="M9 2h6"></path>
+          </svg>
+          <span id="timerDisplay">Timer: Off</span>
+        </button>
+
+        <!-- Question Progress Counter -->
+        <div id="questionCounterPill" class="hidden px-3.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950 font-bold text-xs sm:text-sm">
+          Q <span id="currentQNum">1</span> / 12
+        </div>
+
+        <!-- Quick Teacher Key Button -->
+        <button onclick="openTeacherModal()" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition-colors shadow-2xs">
+          Answer Key
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== MAIN 16:9 VIEWPORT CONTAINER ==================== -->
+  <main class="flex-1 flex items-center justify-center px-4 sm:px-8 py-6">
+    <div class="w-full max-w-6xl mx-auto">
+
+      <!-- 1. START SCREEN -->
+      <section id="startScreen" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-12 text-center max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-xs sm:text-sm mb-6">
+          <span>AMSCO Human Geography • Pages 198–205</span>
+        </div>
+
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight leading-tight mb-4">
+          Topic 4.2: Political Processes
+        </h2>
+        <p class="text-slate-600 text-base sm:text-xl max-w-2xl mx-auto leading-relaxed mb-8">
+          A 12-question bell-ringer check focused on specific maps, dates, historical turning points, and case studies from the chapter reading.
+        </p>
+
+        <!-- Classroom Setup Options -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-8 text-left">
+          <!-- Team Mode Toggle Card -->
+          <label class="flex items-center justify-between p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100/70 cursor-pointer transition-colors">
+            <div>
+              <div class="font-bold text-slate-900 text-sm sm:text-base">3-Team Scoreboard</div>
+              <div class="text-xs sm:text-sm text-slate-500">Track points for Team A, B, and C</div>
+            </div>
+            <input type="checkbox" id="enableTeamsCheckbox" checked onchange="syncTeamsVisibility()" class="w-5 h-5 accent-slate-900 rounded cursor-pointer" />
+          </label>
+
+          <!-- 20-Second Timer Toggle Card -->
+          <label class="flex items-center justify-between p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100/70 cursor-pointer transition-colors">
+            <div>
+              <div class="font-bold text-slate-900 text-sm sm:text-base">20-Second Timer</div>
+              <div class="text-xs sm:text-sm text-slate-500">Auto-countdown per question (Key: T)</div>
+            </div>
+            <input type="checkbox" id="enableTimerCheckbox" onchange="syncTimerFromStart()" class="w-5 h-5 accent-slate-900 rounded cursor-pointer" />
+          </label>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-lg sm:text-xl shadow-md hover:shadow-lg transition-all cursor-pointer">
+            Start Reading Check (12 Questions) →
+          </button>
+          <button onclick="openTeacherModal()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-base sm:text-lg transition-colors cursor-pointer">
+            Preview Teacher Answer Key
+          </button>
+        </div>
+
+        <!-- Keyboard Shortcut Legend -->
+        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500">
+          <span><kbd class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 font-mono text-slate-700">1–4</kbd> or <kbd class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 font-mono text-slate-700">A–D</kbd> Highlight Guess</span>
+          <span><kbd class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 font-mono text-slate-700">Space</kbd> / <kbd class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 font-mono text-slate-700">Enter</kbd> Reveal / Next</span>
+          <span><kbd class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 font-mono text-slate-700">T</kbd> Toggle Timer</span>
+        </div>
+      </section>
+
+      <!-- 2. ACTIVE QUESTION VIEW -->
+      <section id="quizScreen" class="hidden space-y-5">
+        
+        <!-- Progress Bar & Topic Sub-tag -->
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5">
+            <span id="questionCategoryBadge" class="px-3 py-1 rounded-lg bg-slate-200/80 text-slate-800 font-bold text-xs sm:text-sm uppercase tracking-wider">
+              AMSCO p. 198
+            </span>
+            <span id="selectionHint" class="text-xs sm:text-sm text-slate-500 font-medium hidden sm:inline">
+              Click an option to lock in class guess, then reveal answer.
+            </span>
+          </div>
+
+          <!-- Visual Countdown Bar (visible when timer enabled) -->
+          <div id="timerBarContainer" class="hidden flex items-center gap-3 w-48 sm:w-64">
+            <div class="flex-1 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="timerProgressBar" class="h-full bg-indigo-600 transition-all duration-200" style="width: 100%"></div>
+            </div>
+            <span id="timerSecondsText" class="font-mono font-bold text-sm text-slate-800 w-8 text-right">20s</span>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-9">
+          <h2 id="questionText" class="font-display font-bold text-2xl sm:text-3xl lg:text-[2.15rem] text-slate-900 leading-snug tracking-tight">
+            Question text loads here...
+          </h2>
+        </div>
+
+        <!-- 2x2 Options Grid -->
+        <div id="optionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Option cards injected dynamically -->
+        </div>
+
+        <!-- AMSCO Reading Evidence Callout (Appears upon Reveal) -->
+        <div id="evidenceBox" class="hidden animate-reveal rounded-2xl bg-emerald-50/90 border-2 border-emerald-500/40 p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs">✓</span>
+              <span class="font-display font-extrabold text-emerald-950 text-base sm:text-lg">
+                AMSCO Reading Evidence
+              </span>
+            </div>
+            <span id="evidencePageBadge" class="inline-block px-3 py-0.5 rounded-lg bg-emerald-600 text-white font-bold text-xs sm:text-sm w-fit">
+              Page 198
+            </span>
+          </div>
+          <p id="evidenceText" class="text-emerald-950 text-sm sm:text-lg leading-relaxed font-medium">
+            Explanation text goes here...
+          </p>
+        </div>
+
+        <!-- Bottom Teacher Controls Bar -->
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+          <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm sm:text-base transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+            ← Previous
+          </button>
+
+          <div class="flex items-center gap-3 ml-auto">
+            <button id="revealBtn" onclick="revealAnswer()" class="px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-base sm:text-lg shadow-sm transition-all cursor-pointer">
+              Reveal Answer (Space)
+            </button>
+            <button id="nextBtn" onclick="nextQuestion()" class="hidden px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-base sm:text-lg shadow-sm transition-all cursor-pointer">
+              Next Question →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. END SUMMARY SCREEN -->
+      <section id="endScreen" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10">
+        <div class="text-center max-w-3xl mx-auto mb-8">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold text-xs sm:text-sm mb-3">
+            Reading Check Complete
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-2">
+            Class Debrief & AMSCO Topic 4.2 Review
+          </h2>
+          <p id="endSummarySubtitle" class="text-slate-600 text-base sm:text-lg">
+            Review the granular concepts, maps, and case studies below before diving into today's lesson.
+          </p>
+        </div>
+
+        <!-- Top Summary Metrics Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <!-- Class Guess Accuracy -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Class Guesses Correct</div>
+            <div id="finalAccuracyStat" class="font-display font-extrabold text-3xl text-slate-900">0 / 12</div>
+            <div id="finalAccuracyNote" class="text-xs text-slate-500 mt-1">Based on locked-in class selections</div>
+          </div>
+
+          <!-- Team Winner / Standings Card -->
+          <div id="teamWinnerCard" class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200 text-center">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-1">Team Standings</div>
+            <div id="teamWinnerText" class="font-display font-extrabold text-2xl sm:text-3xl text-indigo-950">Team A Leads!</div>
+            <div id="teamScoresBreakdown" class="text-xs sm:text-sm font-semibold text-indigo-800 mt-1">A: 0 • B: 0 • C: 0</div>
+          </div>
+
+          <!-- Reading Coverage -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Chapter Coverage</div>
+            <div class="font-display font-extrabold text-3xl text-slate-900">pp. 198–205</div>
+            <div class="text-xs text-slate-500 mt-1">12 Key Concepts & Map Checks</div>
+          </div>
+        </div>
+
+        <!-- Review Grid of All 12 Concepts & Pages -->
+        <div class="mb-8">
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-3">
+            Key AMSCO Concepts & Page References Covered
+          </h3>
+          <div id="reviewConceptsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[340px] overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Restart Actions -->
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-4 border-t border-slate-200">
+          <button onclick="restartQuiz()" class="px-7 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-base sm:text-lg transition-colors cursor-pointer">
+            Play Again (Reset Scores)
+          </button>
+          <button onclick="openTeacherModal()" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-base transition-colors cursor-pointer">
+            View Full Answer Key
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== TEACHER QUICK ANSWER KEY MODAL ==================== -->
+  <div id="teacherModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 class="font-display font-extrabold text-xl text-slate-900">Teacher Quick Answer Key</h3>
+          <p class="text-xs sm:text-sm text-slate-500">AMSCO Topic 4.2: Political Processes (Pages 198–205)</p>
+        </div>
+        <button onclick="closeTeacherModal()" class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold flex items-center justify-center cursor-pointer" title="Close">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable List -->
+      <div id="teacherKeyList" class="p-6 overflow-y-auto space-y-4">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button onclick="closeTeacherModal()" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm cursor-pointer">
+          Close Answer Key
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT QUIZ ENGINE ==================== -->
+  <script>
+    // Complete 12-question bank directly tied to AMSCO Topic 4.2 (pp. 198–205)
+    const QUESTIONS = [
+      {
+        id: 1,
+        topic: "Defining States & Sovereignty",
+        pageRef: "Page 198",
+        question: "According to the chapter's opening, besides the 195 UN member states, which two non-states have been granted permanent non-member observer status by the United Nations?",
+        options: [
+          "Taiwan and Kosovo",
+          "The Holy See and the State of Palestine",
+          "South Ossetia and Crimea",
+          "Puerto Rico and Greenland"
+        ],
+        correctIndex: 1,
+        explanation: "Page 198 explicitly distinguishes between UN permanent non-member observers (the Holy See and the State of Palestine) and territories claiming sovereignty without full statehood (Taiwan and Kosovo)."
+      },
+      {
+        id: 2,
+        topic: "European Nationalism & Unification",
+        pageRef: "Pages 198–199",
+        question: "Between 1858 and 1871, how many separate states in southern Europe combined to form the modern country of Italy?",
+        options: [
+          "5 states",
+          "8 states",
+          "12 states",
+          "15 states"
+        ],
+        correctIndex: 1,
+        explanation: "Pages 198–199 (and the 1858 map on p. 199) show the 8 independent Italian states: Sardinia, Lombardy, Venetia, Parma, Modena, Tuscany, Papal States, and the Kingdom of the Two Sicilies."
+      },
+      {
+        id: 3,
+        topic: "Map Analysis: 1858 Italian States",
+        pageRef: "Page 199 (Map)",
+        question: "On the 1858 map of the Italian states, which kingdom controlled both the northwestern mainland territory bordering France AND the large island to the southwest?",
+        options: [
+          "Kingdom of the Two Sicilies",
+          "Lombardy",
+          "Sardinia",
+          "Venetia"
+        ],
+        correctIndex: 2,
+        explanation: "The map on Page 199 shows 'Sardinia' labeled on both the northwestern mainland region bordering France/Switzerland and the island of Sardinia."
+      },
+      {
+        id: 4,
+        topic: "Early European Colonialism",
+        pageRef: "Page 200",
+        question: "What Latin legal concept did European powers use during the first wave of colonialism to justify seizing 'uncivilized land' belonging to indigenous peoples?",
+        options: [
+          "Terra nullius",
+          "Status quo ante",
+          "Jus soli",
+          "Mare liberum"
+        ],
+        correctIndex: 0,
+        explanation: "Page 200 defines terra nullius ('land belonging to no one') as the legal concept used by European powers to legitimize dispossessing indigenous peoples during early colonialism."
+      },
+      {
+        id: 5,
+        topic: "First Wave Decolonization",
+        pageRef: "Page 200",
+        question: "According to the chapter, by what year was most of Latin America free from European colonial rule?",
+        options: [
+          "1776",
+          "1815",
+          "1833",
+          "1884"
+        ],
+        correctIndex: 2,
+        explanation: "Page 200 notes that following the American Revolution, independence movements spread rapidly: 'By 1833, most of Latin America was free from European rule.'"
+      },
+      {
+        id: 6,
+        topic: "Berlin Conference Legacy: Nigeria",
+        pageRef: "Page 200",
+        question: "In Nigeria, over 500 languages are spoken. Which language does the text identify as widely spoken in the Muslim-dominated north, versus the two spoken farther south?",
+        options: [
+          "Igbo in the north; Hausa and Yoruba in the south",
+          "Hausa in the north; Igbo and Yoruba in the south",
+          "Yoruba in the north; Hausa and Swahili in the south",
+          "English in the north; French and Hausa in the south"
+        ],
+        correctIndex: 1,
+        explanation: "Page 200 highlights Nigeria's linguistic geography: Hausa is spoken in the Muslim north, Igbo and Yoruba in the Christian/traditional south, while English acts as an official centripetal force."
+      },
+      {
+        id: 7,
+        topic: "African Decolonization",
+        pageRef: "Page 201",
+        question: "Between 1960 and 1970, how many colonial territories in Africa gained independence?",
+        options: [
+          "15",
+          "24",
+          "32",
+          "48"
+        ],
+        correctIndex: 2,
+        explanation: "Page 201 states: 'From 1960 through 1970, 32 colonial territories in Africa gained independence,' often retaining European-drawn borders that sparked civil conflicts."
+      },
+      {
+        id: 8,
+        topic: "Cold War Satellite States",
+        pageRef: "Page 203",
+        question: "Which two events in Eastern Europe does the text cite as attempts to break away from Soviet domination that were crushed with overwhelming force?",
+        options: [
+          "Poland (1953) and East Germany (1961)",
+          "Hungary (1956) and Czechoslovakia (1968)",
+          "Romania (1965) and Bulgaria (1971)",
+          "Yugoslavia (1958) and Albania (1964)"
+        ],
+        correctIndex: 1,
+        explanation: "Page 203 specifically cites Soviet military crackdowns against uprisings in Hungary in 1956 and Czechoslovakia in 1968."
+      },
+      {
+        id: 9,
+        topic: "Map Analysis: Cold War Blocs",
+        pageRef: "Page 203 (Map)",
+        question: "According to the 'Cold War Blocs, c. 1960' map, which of these countries was labeled as a 'Hotspot and/or Confrontation' in the Eastern Mediterranean/Middle East region?",
+        options: [
+          "Egypt and Syria",
+          "Greece and Turkey",
+          "Iran and Iraq",
+          "Italy and Yugoslavia"
+        ],
+        correctIndex: 1,
+        explanation: "The map on Page 203 marks Greece and Turkey (alongside Cuba, Germany, Vietnam, North Korea, and South Korea) with starburst icons as Hotspots/Confrontations."
+      },
+      {
+        id: 10,
+        topic: "The Collapse of Communism (1989)",
+        pageRef: "Page 203",
+        question: "Contrast the 1989 anti-communist transitions in Poland and Romania as described in the reading:",
+        options: [
+          "Poland was violent; Romania was peaceful",
+          "Poland saw a peaceful transition led by Lech Walesa's Solidarity; Romania executed dictator Nicolae Ceausescu",
+          "Both countries split into two independent states",
+          "Both remained Soviet satellite states until 1995"
+        ],
+        correctIndex: 1,
+        explanation: "Page 203 contrasts Poland's relatively peaceful Solidarity movement led by Lech Walesa with Romania's violent 1989 revolution that resulted in the execution of Nicolae Ceausescu and his wife."
+      },
+      {
+        id: 11,
+        topic: "Post-Cold War Devolution",
+        pageRef: "Page 204",
+        question: "What term does the text use to describe the peaceful 1993 ethnolinguistic split of Czechoslovakia into the Czech Republic and Slovakia?",
+        options: [
+          "The Silent Partition",
+          "The Velvet Divorce",
+          "The Prague Devolution",
+          "The Bohemian Accord"
+        ],
+        correctIndex: 1,
+        explanation: "Page 204 calls the smooth 1993 division of Czechoslovakia the 'Velvet Divorce,' contrasting it with the violent breakup and ethnic cleansing in Yugoslavia in 1991."
+      },
+      {
+        id: 12,
+        topic: "21st-Century Balance of Power",
+        pageRef: "Page 205",
+        question: "Besides the 2014 annexation of Crimea, what 2008 five-day border conflict does the text use as an example of Russia asserting military dominance beyond its borders?",
+        options: [
+          "A dispute with Estonia over Narva",
+          "A dispute with the Republic of Georgia over South Ossetia",
+          "A dispute with Ukraine over Donbas",
+          "A dispute with Belarus over Minsk"
+        ],
+        correctIndex: 1,
+        explanation: "Page 205 details the 2008 five-day war between Russia and the Republic of Georgia over South Ossetia as an example of Russia projecting military influence beyond its borders."
+      }
+    ];
+
+    // Application State
+    let currentIndex = 0;
+    let isRevealed = false;
+    let userSelections = new Array(QUESTIONS.length).fill(null); // tracks locked-in class guesses
+    let teamsEnabled = true;
+    let scores = { A: 0, B: 0, C: 0 };
+
+    // Timer State
+    let timerEnabled = false;
+    let timerSeconds = 20;
+    let timerInterval = null;
+
+    // DOM Elements
+    const startScreen = document.getElementById('startScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const endScreen = document.getElementById('endScreen');
+    const scoreboardBar = document.getElementById('scoreboardBar');
+    const questionCounterPill = document.getElementById('questionCounterPill');
+    const currentQNum = document.getElementById('currentQNum');
+    const questionCategoryBadge = document.getElementById('questionCategoryBadge');
+    const questionText = document.getElementById('questionText');
+    const optionsGrid = document.getElementById('optionsGrid');
+    const evidenceBox = document.getElementById('evidenceBox');
+    const evidencePageBadge = document.getElementById('evidencePageBadge');
+    const evidenceText = document.getElementById('evidenceText');
+    const revealBtn = document.getElementById('revealBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const timerToggleBtn = document.getElementById('timerToggleBtn');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerBarContainer = document.getElementById('timerBarContainer');
+    const timerProgressBar = document.getElementById('timerProgressBar');
+    const timerSecondsText = document.getElementById('timerSecondsText');
+
+    // Initialize Teacher Answer Key Modal Content
+    function populateTeacherModal() {
+      const container = document.getElementById('teacherKeyList');
+      const letters = ['A', 'B', 'C', 'D'];
+      container.innerHTML = QUESTIONS.map((q, idx) => `
+        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="font-bold text-sm text-indigo-700">Question ${idx + 1} • ${q.topic}</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-800 font-bold text-xs">${q.pageRef}</span>
+          </div>
+          <p class="font-semibold text-slate-900 text-sm sm:text-base mb-2">${q.question}</p>
+          <div class="text-sm font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 mb-1.5">
+            Correct Answer: ${letters[q.correctIndex]}) ${q.options[q.correctIndex]}
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600">${q.explanation}</p>
+        </div>
+      `).join('');
+    }
+
+    function openTeacherModal() {
+      populateTeacherModal();
+      document.getElementById('teacherModal').classList.remove('hidden');
+    }
+
+    function closeTeacherModal() {
+      document.getElementById('teacherModal').classList.add('hidden');
+    }
+
+    // Scoreboard Logic
+    function syncTeamsVisibility() {
+      teamsEnabled = document.getElementById('enableTeamsCheckbox').checked;
+      if (teamsEnabled && !startScreen.classList.contains('hidden')) {
+        // Will show once quiz starts
+      }
+      if (!startScreen.classList.contains('hidden')) return;
+      scoreboardBar.classList.toggle('hidden', !teamsEnabled);
+    }
+
+    function adjustScore(team, delta) {
+      scores[team] = Math.max(0, scores[team] + delta);
+      document.getElementById(`score${team}`).textContent = scores[team];
+    }
+
+    // Timer Logic
+    function syncTimerFromStart() {
+      timerEnabled = document.getElementById('enableTimerCheckbox').checked;
+      updateTimerButtonUI();
+    }
+
+    function toggleTimer() {
+      timerEnabled = !timerEnabled;
+      const startCheckbox = document.getElementById('enableTimerCheckbox');
+      if (startCheckbox) startCheckbox.checked = timerEnabled;
+      updateTimerButtonUI();
+
+      if (!quizScreen.classList.contains('hidden')) {
+        if (timerEnabled && !isRevealed) {
+          startQuestionTimer();
+        } else {
+          stopQuestionTimer();
+          timerBarContainer.classList.toggle('hidden', !timerEnabled);
+        }
+      }
+    }
+
+    function updateTimerButtonUI() {
+      if (timerEnabled) {
+        timerToggleBtn.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
+        timerToggleBtn.classList.add('bg-indigo-50', 'text-indigo-800', 'border-indigo-300');
+        timerDisplay.textContent = 'Timer: 20s';
+      } else {
+        timerToggleBtn.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
+        timerToggleBtn.classList.remove('bg-indigo-50', 'text-indigo-800', 'border-indigo-300');
+        timerDisplay.textContent = 'Timer: Off';
+        timerBarContainer.classList.add('hidden');
+      }
+    }
+
+    function startQuestionTimer() {
+      stopQuestionTimer();
+      if (!timerEnabled || isRevealed) {
+        timerBarContainer.classList.add('hidden');
+        return;
+      }
+      timerSeconds = 20;
+      timerBarContainer.classList.remove('hidden');
+      updateTimerBarVisual();
+
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        updateTimerBarVisual();
+        if (timerSeconds <= 0) {
+          stopQuestionTimer();
+          timerSecondsText.textContent = "0s";
+        }
+      }, 1000);
+    }
+
+    function stopQuestionTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerBarVisual() {
+      const pct = Math.max(0, (timerSeconds / 20) * 100);
+      timerProgressBar.style.width = `${pct}%`;
+      timerSecondsText.textContent = `${timerSeconds}s`;
+
+      if (timerSeconds <= 5) {
+        timerProgressBar.classList.remove('bg-indigo-600', 'bg-amber-500');
+        timerProgressBar.classList.add('bg-rose-600');
+      } else if (timerSeconds <= 10) {
+        timerProgressBar.classList.remove('bg-indigo-600', 'bg-rose-600');
+        timerProgressBar.classList.add('bg-amber-500');
+      } else {
+        timerProgressBar.classList.remove('bg-amber-500', 'bg-rose-600');
+        timerProgressBar.classList.add('bg-indigo-600');
+      }
+    }
+
+    // Quiz Flow Navigation
+    function startQuiz() {
+      teamsEnabled = document.getElementById('enableTeamsCheckbox').checked;
+      timerEnabled = document.getElementById('enableTimerCheckbox').checked;
+      updateTimerButtonUI();
+
+      currentIndex = 0;
+      isRevealed = false;
+      userSelections = new Array(QUESTIONS.length).fill(null);
+
+      startScreen.classList.add('hidden');
+      endScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      questionCounterPill.classList.remove('hidden');
+      scoreboardBar.classList.toggle('hidden', !teamsEnabled);
+
+      renderQuestion();
+    }
+
+    function returnToStart() {
+      stopQuestionTimer();
+      quizScreen.classList.add('hidden');
+      endScreen.classList.add('hidden');
+      questionCounterPill.classList.add('hidden');
+      scoreboardBar.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+    }
+
+    function restartQuiz() {
+      scores = { A: 0, B: 0, C: 0 };
+      ['A', 'B', 'C'].forEach(t => {
+        document.getElementById(`score${t}`).textContent = '0';
+      });
+      startQuiz();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const letters = ['A', 'B', 'C', 'D'];
+      const selectedIdx = userSelections[currentIndex];
+
+      // Update Header & Meta
+      currentQNum.textContent = currentIndex + 1;
+      questionCategoryBadge.textContent = `${q.topic} • AMSCO ${q.pageRef}`;
+      questionText.textContent = q.question;
+
+      // Prev button state
+      prevBtn.disabled = currentIndex === 0;
+
+      // Render Option Cards
+      optionsGrid.innerHTML = q.options.map((optText, idx) => {
+        let cardClasses = "option-card cursor-pointer rounded-2xl border-2 p-5 sm:p-6 flex items-center gap-4 text-left bg-white border-slate-200 hover:border-slate-400";
+        let badgeClasses = "w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center font-display font-extrabold text-lg sm:text-xl shrink-0 bg-slate-100 text-slate-800 border border-slate-300";
+        let textClasses = "font-semibold text-base sm:text-xl text-slate-900 leading-snug";
+        let statusTag = "";
+
+        if (!isRevealed) {
+          // Highlight locked-in class guess before reveal
+          if (selectedIdx === idx) {
+            cardClasses = "option-card cursor-pointer rounded-2xl border-2 p-5 sm:p-6 flex items-center gap-4 text-left bg-indigo-50/90 border-indigo-600 shadow-sm";
+            badgeClasses = "w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center font-display font-extrabold text-lg sm:text-xl shrink-0 bg-indigo-600 text-white";
+            statusTag = `<span class="ml-auto px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs uppercase tracking-wide shrink-0">Class Guess</span>`;
+          }
+        } else {
+          // Revealed state styling
+          if (idx === q.correctIndex) {
+            cardClasses = "option-card locked rounded-2xl border-2 p-5 sm:p-6 flex items-center gap-4 text-left bg-emerald-50 border-emerald-600 shadow-sm";
+            badgeClasses = "w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center font-display font-extrabold text-lg sm:text-xl shrink-0 bg-emerald-600 text-white";
+            textClasses = "font-bold text-base sm:text-xl text-emerald-950 leading-snug";
+            statusTag = `<span class="ml-auto px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold text-xs uppercase tracking-wide shrink-0">Correct</span>`;
+          } else if (selectedIdx === idx) {
+            cardClasses = "option-card locked rounded-2xl border-2 p-5 sm:p-6 flex items-center gap-4 text-left bg-rose-50/80 border-rose-400 opacity-85";
+            badgeClasses = "w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center font-display font-extrabold text-lg sm:text-xl shrink-0 bg-rose-600 text-white";
+            textClasses = "font-medium text-base sm:text-xl text-rose-950 leading-snug";
+            statusTag = `<span class="ml-auto px-2.5 py-1 rounded-lg bg-rose-200 text-rose-900 font-bold text-xs uppercase tracking-wide shrink-0">Class Guess</span>`;
+          } else {
+            cardClasses = "option-card locked rounded-2xl border-2 p-5 sm:p-6 flex items-center gap-4 text-left bg-slate-50/70 border-slate-200 opacity-50";
+            badgeClasses = "w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center font-display font-extrabold text-lg sm:text-xl shrink-0 bg-slate-200 text-slate-500";
+            textClasses = "font-medium text-base sm:text-xl text-slate-500 leading-snug";
+          }
+        }
+
+        return `
+          <button onclick="selectOption(${idx})" class="${cardClasses}">
+            <span class="${badgeClasses}">${letters[idx]}</span>
+            <span class="${textClasses}">${optText}</span>
+            ${statusTag}
+          </button>
+        `;
+      }).join('');
+
+      // Evidence Box & Action Buttons Visibility
+      if (isRevealed) {
+        evidencePageBadge.textContent = `AMSCO ${q.pageRef}`;
+        evidenceText.textContent = q.explanation;
+        evidenceBox.classList.remove('hidden');
+
+        revealBtn.classList.add('hidden');
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "Finish & View Summary →" : "Next Question →";
+      } else {
+        evidenceBox.classList.add('hidden');
+        revealBtn.classList.remove('hidden');
+        nextBtn.classList.add('hidden');
+        startQuestionTimer();
+      }
+    }
+
+    function selectOption(idx) {
+      if (isRevealed) return;
+      // Toggle selection if clicked again, otherwise lock in class guess
+      userSelections[currentIndex] = (userSelections[currentIndex] === idx) ? null : idx;
+      renderQuestionWithoutResettingTimer();
+    }
+
+    function renderQuestionWithoutResettingTimer() {
+      const wasRunning = timerInterval !== null;
+      const savedSeconds = timerSeconds;
+      renderQuestion();
+      if (wasRunning && !isRevealed) {
+        stopQuestionTimer();
+        timerSeconds = savedSeconds;
+        updateTimerBarVisual();
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          updateTimerBarVisual();
+          if (timerSeconds <= 0) {
+            stopQuestionTimer();
+            timerSecondsText.textContent = "0s";
+          }
+        }, 1000);
+      }
+    }
+
+    function revealAnswer() {
+      if (isRevealed) return;
+      isRevealed = true;
+      stopQuestionTimer();
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        isRevealed = false;
+        renderQuestion();
+      } else {
+        showEndScreen();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        isRevealed = false;
+        renderQuestion();
+      }
+    }
+
+    function showEndScreen() {
+      stopQuestionTimer();
+      quizScreen.classList.add('hidden');
+      questionCounterPill.classList.add('hidden');
+      endScreen.classList.remove('hidden');
+
+      // Calculate class guess accuracy
+      let correctCount = 0;
+      let attemptedCount = 0;
+      QUESTIONS.forEach((q, i) => {
+        if (userSelections[i] !== null) {
+          attemptedCount++;
+          if (userSelections[i] === q.correctIndex) correctCount++;
+        }
+      });
+
+      document.getElementById('finalAccuracyStat').textContent = `${correctCount} / ${QUESTIONS.length}`;
+      document.getElementById('finalAccuracyNote').textContent = attemptedCount > 0
+        ? `${attemptedCount} of 12 guesses locked in on board`
+        : `Teacher-led verbal review mode`;
+
+      // Team Winner Calculation
+      const teamWinnerCard = document.getElementById('teamWinnerCard');
+      if (teamsEnabled) {
+        teamWinnerCard.classList.remove('hidden');
+        const entries = Object.entries(scores);
+        const maxScore = Math.max(...entries.map(e => e[1]));
+        const leaders = entries.filter(e => e[1] === maxScore).map(e => `Team ${e[0]}`);
+
+        document.getElementById('teamWinnerText').textContent = maxScore === 0
+          ? "Ready for Points!"
+          : (leaders.length > 1 ? `Tie: ${leaders.join(' & ')}` : `${leaders[0]} Wins!`);
+        document.getElementById('teamScoresBreakdown').textContent =
+          `Team A: ${scores.A}  •  Team B: ${scores.B}  •  Team C: ${scores.C}`;
+      } else {
+        teamWinnerCard.classList.add('hidden');
+      }
+
+      // Populate Review Concepts Grid
+      const letters = ['A', 'B', 'C', 'D'];
+      const reviewGrid = document.getElementById('reviewConceptsGrid');
+      reviewGrid.innerHTML = QUESTIONS.map((q, idx) => {
+        const guessed = userSelections[idx];
+        const isRight = guessed === q.correctIndex;
+        const badgeStyle = guessed === null
+          ? 'bg-slate-100 text-slate-700'
+          : (isRight ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800');
+
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-bold text-xs text-indigo-700 uppercase tracking-wide">Q${idx + 1} • ${q.pageRef}</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold ${badgeStyle}">
+                  ${guessed === null ? 'Reviewed' : (isRight ? 'Class ✓' : 'Missed ✗')}
+                </span>
+              </div>
+              <div class="font-bold text-sm text-slate-900 mb-1">${q.topic}</div>
+            </div>
+            <div class="text-xs font-semibold text-emerald-900 bg-emerald-50/90 border border-emerald-200/80 rounded-lg px-2.5 py-1.5 mt-2">
+              ${letters[q.correctIndex]}) ${q.options[q.correctIndex]}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Keyboard Shortcuts for Classroom Projector Flow
+    document.addEventListener('keydown', (e) => {
+      // Ignore if modal is open (except Escape)
+      const modalOpen = !document.getElementById('teacherModal').classList.contains('hidden');
+      if (modalOpen) {
+        if (e.key === 'Escape') closeTeacherModal();
+        return;
+      }
+
+      // Toggle timer with T
+      if (e.key.toLowerCase() === 't') {
+        e.preventDefault();
+        toggleTimer();
+        return;
+      }
+
+      // Start screen shortcut
+      if (!startScreen.classList.contains('hidden')) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          startQuiz();
+        }
+        return;
+      }
+
+      // Active Quiz Shortcuts
+      if (!quizScreen.classList.contains('hidden')) {
+        const key = e.key.toLowerCase();
+        if (['1', 'a'].includes(key)) selectOption(0);
+        else if (['2', 'b'].includes(key)) selectOption(1);
+        else if (['3', 'c'].includes(key)) selectOption(2);
+        else if (['4', 'd'].includes(key)) selectOption(3);
+        else if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          if (!isRevealed) revealAnswer();
+          else nextQuestion();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          if (!isRevealed) revealAnswer();
+          else nextQuestion();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevQuestion();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
